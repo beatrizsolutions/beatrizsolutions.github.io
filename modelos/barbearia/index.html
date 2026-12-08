@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modelos de página</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script>
+/* =====================================================================
+   EDITE SÓ ESTE BLOCO. Copie este index.html para a pasta do nicho
+   (ex.: modelos/barbearia/) e liste aqui os modelos dessa pasta.
+   - pasta: nome da subpasta do modelo (ex.: "classica" → classica/index.html)
+   - estilo: como o cliente vai chamar o modelo (o bot usa o mesmo nome)
+   - descricao: uma frase curta sobre o estilo
+   ===================================================================== */
+const VITRINE = {
+  nicho: "Barbearias",                    // aparece no título: "Modelos para barbearias"
+  autora: "Beatriz - Lumera Soluções",                      // assinatura no rodapé
+  whatsapp: "",                           // opcional: 5511999999999 (só números). Vazio = sem botão
+  modelos: [
+    { pasta: "rustica", estilo: "Retrô", descricao: "Estilo retrô urbano e vintage, tipografia condensada e elementos inspirados na barbearia clássica." },
+    { pasta: "moderna", estilo: "Moderno", descricao: "Visual limpo e atual, com destaque para as fotos." },
+  ],
+};
+</script>
+<style>
+  :root {
+    --grafite: #3a393e; --grafite-claro: #55535a; --roxo: #7a6a92; --roxo-suave: #a497b6; --lilas-cinza: #d9d4e0;
+    --cinza-claro: #e8e7e9; --cinza-verde: #e1e6e5; --turquesa: #8fb8b8; --fundo: #f3f2f1; --tinta: #2b2a2e;
+    --cinza: #5d5b61; --tela: #1d1c20;
+    color-scheme: light;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  html { background: var(--fundo); }
+  body { background: var(--fundo); color: var(--tinta); font-family: Montserrat, system-ui, sans-serif;
+         line-height: 1.55; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+
+  /* ---------- Topo roxo com borda de papel rasgado ---------- */
+  .topo { position: relative; background: var(--grafite); color: #f6f5f4; padding: 64px 16px 110px;
+          text-align: center; overflow: hidden; }
+  .topo::before, .topo::after { content: ""; position: absolute; width: 220px; height: 220px; border-radius: 50%;
+          opacity: .55; }
+  .topo::before { left: -120px; top: -40px; background: var(--turquesa);
+          box-shadow: 40px 30px 0 0 var(--roxo-suave); }
+  .topo::after { right: -110px; top: 40px; background: var(--grafite-claro);
+          background-image: linear-gradient(rgba(255,255,255,.35) 1px, transparent 1px),
+                            linear-gradient(90deg, rgba(255,255,255,.35) 1px, transparent 1px);
+          background-size: 22px 22px; }
+  .rasgo { position: absolute; left: 0; right: 0; bottom: -1px; width: 100%; height: 46px; display: block; }
+  @media (max-width: 640px) {
+    .topo { padding: 56px 16px 84px; }
+    .topo::before { width: 120px; height: 120px; left: -80px; top: -50px; box-shadow: 24px 18px 0 0 var(--roxo-suave); }
+    .topo::after { width: 110px; height: 110px; right: -70px; top: -40px; }
+    .rasgo { height: 24px; }
+  }
+  .titulo { position: relative; z-index: 1; display: inline-flex; flex-direction: column; align-items: center;
+            gap: 14px; }
+  .t1 { font-family: "Archivo Black", sans-serif; font-size: clamp(22px, 5.4vw, 40px); line-height: 1;
+        background: #fff; color: var(--grafite); padding: 8px 16px 6px; text-transform: uppercase; letter-spacing: .01em; }
+  .t2 { position: relative; font-family: "Archivo Black", sans-serif; font-size: clamp(34px, 9vw, 72px); line-height: 1;
+        background: var(--roxo); color: #f6f5f4; padding: 10px 18px 8px; text-transform: uppercase;
+        box-shadow: -5px -5px 0 0 var(--grafite-claro), 6px 6px 0 0 var(--turquesa); overflow-wrap: anywhere; }
+  .cursor { position: absolute; right: -26px; bottom: -30px; width: 30px; height: 36px; }
+  .topo p { position: relative; z-index: 1; max-width: 560px; margin: 26px auto 0; font-size: 16px; opacity: .95; }
+
+  /* ---------- Conteúdo ---------- */
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 40px 16px 56px; }
+  .rotulo { display: inline-block; position: relative; font-family: "Bricolage Grotesque", sans-serif; font-weight: 800;
+            font-size: clamp(26px, 4vw, 36px); color: var(--grafite); background: var(--lilas-cinza); padding: 0 10px; line-height: 1.25;
+            border-left: 2px dashed var(--roxo-suave); border-right: 2px dashed var(--roxo-suave); }
+  .rotulo::before, .rotulo::after { content: ""; position: absolute; width: 12px; height: 12px; border-radius: 50%;
+            background: var(--roxo-suave); }
+  .rotulo::before { left: -7px; top: -8px; }
+  .rotulo::after { right: -7px; bottom: -8px; }
+  .sub { color: var(--cinza); margin: 12px 0 30px; font-size: 16px; }
+
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 26px; }
+  .card { background: var(--cinza-claro); border-radius: 32px; padding: 24px; display: flex; flex-direction: column;
+          gap: 18px; }
+  .card:nth-child(3n+2) { background: var(--cinza-verde); }
+  .card:nth-child(3n+3) { background: #e6e3ea; }
+  .num { font-family: "Bricolage Grotesque", sans-serif; font-weight: 800; font-size: 26px; color: var(--roxo);
+         line-height: 1; }
+  .card h2 { font-family: "Bricolage Grotesque", sans-serif; font-weight: 800; font-size: 24px; color: var(--tinta);
+             line-height: 1.15; margin-top: 4px; }
+  .card p { color: var(--cinza); font-size: 15px; margin-top: 4px; }
+  .phone { position: relative; width: min(100%, 280px); aspect-ratio: 9 / 16; margin: 0 auto; border-radius: 26px;
+           overflow: hidden; background: var(--tela); border: 7px solid var(--tela);
+           box-shadow: 8px 8px 0 0 #bdbac2; }
+  .phone iframe { position: absolute; top: 0; left: 0; width: 390px; border: 0; transform-origin: 0 0;
+                  pointer-events: none; background: #fff; }
+  .phone a { position: absolute; inset: 0; }
+  .btn { display: block; text-align: center; text-decoration: none; font-family: "Bricolage Grotesque", sans-serif;
+         font-weight: 800; font-size: 17px; padding: 14px 18px; border-radius: 14px; background: var(--grafite);
+         color: #f6f5f4; margin-top: auto; box-shadow: 4px 4px 0 0 var(--roxo-suave); transition: transform .15s; }
+  .btn:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 0 var(--roxo-suave); }
+  .btn:focus-visible { outline: 3px solid var(--roxo); outline-offset: 3px; }
+
+  .faixa { margin-top: 40px; background: var(--cinza-verde); border-left: 5px solid var(--turquesa); padding: 16px 20px; font-family: "Bricolage Grotesque", sans-serif;
+           font-weight: 700; font-size: 17px; color: var(--tinta); line-height: 1.35; }
+  .faixa a { display: inline-block; margin-top: 10px; color: var(--roxo); }
+
+  footer { position: relative; background: var(--grafite); color: #f6f5f4; text-align: center; padding: 70px 16px 40px; }
+  footer .rasgo { top: -1px; bottom: auto; transform: scaleY(-1); }
+  footer strong { font-family: "Archivo Black", sans-serif; font-size: 22px; background: var(--roxo);
+                  padding: 4px 12px; box-shadow: -3px -3px 0 0 var(--grafite-claro), 4px 4px 0 0 var(--turquesa); }
+  footer p { margin-top: 18px; font-size: 14px; opacity: .55; }
+</style>
+</head>
+<body>
+<header class="topo">
+  <div class="titulo">
+    <span class="t1">Modelos para</span>
+    <span class="t2"><span id="nicho">seu negócio</span>
+      <svg class="cursor" viewBox="0 0 10 12" aria-hidden="true" shape-rendering="crispEdges">
+        <path fill="#fff" d="M0 0h1v1h1v1h1v1h1v1h1v1h1v1h1v1h1v1H6v1h1v1h1v1H7v1H6v-1H5V9H4v1H3v1H2v1H0z"/>
+        <path fill="#7a6a92" d="M1 2h1v1h1v1h1v1h1v1h1v1h1v1H5v1h1v1h1v1H6v-1H5V9H4V8H3v1H2v1H1z"/>
+      </svg>
+    </span>
+  </div>
+  <p>O modelo que você escolher é personalizado com a identidade do seu negócio: nome, cores, logotipo,
+     fotos e informações.</p>
+  <svg class="rasgo" viewBox="0 0 1200 46" preserveAspectRatio="none" aria-hidden="true"><path id="rasgo" fill="#f3f2f1"/></svg>
+</header>
+
+<main class="wrap">
+  <h2 class="rotulo">Escolha o estilo</h2>
+  <p class="sub">Toque no modelo para ver a página completa, do jeito que o seu cliente vai ver.</p>
+  <div class="grid" id="grid"></div>
+  <div class="faixa">Estes são modelos de demonstração com negócios fictícios. A sua página é feita sob medida
+    para o seu negócio.<span id="wa"></span></div>
+</main>
+
+<footer>
+  <svg class="rasgo" viewBox="0 0 1200 46" preserveAspectRatio="none" aria-hidden="true"><path id="rasgo2" fill="#f3f2f1"/></svg>
+  <strong>OBRIGADA!</strong>
+  <p id="rodape"></p>
+</footer>
+
+<script>
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  document.getElementById("nicho").textContent = VITRINE.nicho;
+  document.title = "Modelos para " + VITRINE.nicho;
+  document.getElementById("rodape").textContent = VITRINE.autora ? "Feito por " + VITRINE.autora : "";
+  if (VITRINE.whatsapp) {
+    document.getElementById("wa").innerHTML = '<br><a href="https://wa.me/' + esc(VITRINE.whatsapp) +
+      '">Falar no WhatsApp →</a>';
+  }
+  document.getElementById("grid").innerHTML = VITRINE.modelos.map((m, i) => {
+    const href = esc(m.pasta.replace(/^\/|\/$/g, "")) + "/" + (location.protocol === "file:" ? "index.html" : "");
+    return '<article class="card">' +
+      '<div class="phone"><iframe src="' + href + '" title="Prévia do modelo ' + esc(m.estilo) +
+      '" loading="lazy" tabindex="-1" aria-hidden="true"></iframe><a href="' + href + '" aria-label="Abrir o modelo ' +
+      esc(m.estilo) + '"></a></div>' +
+      '<div><span class="num">' + String(i + 1).padStart(2, "0") + '</span><h2>' + esc(m.estilo) + '</h2><p>' +
+      esc(m.descricao || "") + '</p></div>' +
+      '<a class="btn" href="' + href + '">Ver modelo ' + esc(m.estilo.toLowerCase()) + '</a></article>';
+  }).join("");
+
+  // Borda de "papel rasgado" (sempre a mesma, não muda a cada visita).
+  function rasgo(seed) {
+    let x = 0, d = "M0 46 L0 24", r = seed;
+    const rnd = () => (r = (r * 9301 + 49297) % 233280) / 233280;
+    while (x < 1200) { x += 6 + rnd() * 16; d += " L" + x.toFixed(1) + " " + (10 + rnd() * 26).toFixed(1); }
+    return d + " L1200 46 Z";
+  }
+  document.getElementById("rasgo").setAttribute("d", rasgo(7));
+  document.getElementById("rasgo2").setAttribute("d", rasgo(19));
+
+  // Encaixa a prévia (tela de celular de 390px) no tamanho do card.
+  function fit() {
+    document.querySelectorAll(".phone").forEach(ph => {
+      const f = ph.querySelector("iframe"), k = ph.clientWidth / 390;
+      f.style.transform = "scale(" + k + ")";
+      f.style.height = (ph.clientHeight / k) + "px";
+    });
+  }
+  addEventListener("resize", fit); fit();
+</script>
+</body>
+</html>

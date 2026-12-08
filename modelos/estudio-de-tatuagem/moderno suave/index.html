@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Véstig Estúdio de Tatuagem | Tatuagens autorais</title>
+  <meta name="description" content="Estúdio de tatuagem autoral, urbano e contemporâneo. Fine line, blackwork, realismo, flash e projetos personalizados. Solicite seu orçamento.">
+  <meta name="theme-color" content="#17191C">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=DM+Sans:opsz,wght@9..40,400;9..40,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- Biblioteca de desenhos em linha (ilustrações próprias, substituem fotos até o cliente enviar) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <pattern id="listras" width="22" height="22" patternUnits="userSpaceOnUse" patternTransform="rotate(-35)">
+      <line x1="0" y1="0" x2="0" y2="22" stroke="#B6A1E5" stroke-opacity=".07" stroke-width="8"/>
+    </pattern>
+    <symbol id="g-peonia" viewBox="0 0 120 120"><path d="M18 112C40 88 58 62 84 30"/><path d="M38 88c-14-4-20-16-18-26 12 2 20 12 18 26z"/><path d="M52 70c14 2 22-6 24-18-12-2-22 6-24 18z"/><path d="M60 58c-10-8-10-20-4-28 9 6 10 18 4 28z"/><circle cx="88" cy="26" r="8"/><path d="M88 10c8 0 14 6 14 14M104 28c0 8-6 14-14 14M74 30c-2-9 3-17 12-19"/></symbol>
+    <symbol id="g-geo" viewBox="0 0 120 120"><path d="M60 8l45 26v52l-45 26-45-26V34z"/><path d="M60 30l26 45H34z"/><circle cx="60" cy="60" r="8"/><path d="M60 8v22M105 86L86 75M15 86l19-11"/></symbol>
+    <symbol id="g-olho" viewBox="0 0 120 120"><path d="M8 60c26-36 78-36 104 0-26 36-78 36-104 0z"/><circle cx="60" cy="60" r="18"/><circle cx="60" cy="60" r="6"/><path d="M60 22V10M34 30l-6-8M86 30l6-8"/></symbol>
+    <symbol id="g-serpente" viewBox="0 0 120 120"><path d="M22 108c-16-18 8-34 38-36s52-22 32-44c-10-11-30-8-30 6"/><path d="M62 34H50M50 34l-5-5M50 34l-5 5"/></symbol>
+    <symbol id="g-lua" viewBox="0 0 120 120"><path d="M78 16a46 46 0 1 0 26 74 38 38 0 1 1-26-74z"/><path d="M98 24v12M92 30h12M106 54v8M102 58h8"/></symbol>
+    <symbol id="g-cristal" viewBox="0 0 120 120"><path d="M60 10l30 30-30 70-30-70z"/><path d="M30 40h60M48 40l12-30 12 30M48 40l12 70M72 40l-12 70"/></symbol>
+    <symbol id="g-sol" viewBox="0 0 120 120"><circle cx="60" cy="60" r="20"/><circle cx="60" cy="60" r="8"/><path d="M60 14v14M60 92v14M14 60h14M92 60h14M28 28l10 10M82 82l10 10M92 28L82 38M38 82L28 92"/></symbol>
+    <symbol id="g-montanha" viewBox="0 0 120 120"><path d="M8 98l34-54 18 28 14-20 38 46z"/><path d="M34 58l8 6 6-6"/><circle cx="88" cy="28" r="8"/></symbol>
+    <symbol id="g-onda" viewBox="0 0 120 120"><path d="M10 80c16-30 40-46 66-40 18 4 26 20 16 30-8 8-20 2-16-8"/><path d="M10 98c20-8 30 8 50 0s30 8 50 0"/></symbol>
+    <symbol id="g-chave" viewBox="0 0 120 120"><circle cx="38" cy="38" r="20"/><circle cx="38" cy="38" r="7"/><path d="M52 52l50 50M84 84l-10 10M95 95l-8 8"/></symbol>
+    <symbol id="g-salvia" viewBox="0 0 120 120"><path d="M60 112V20"/><path d="M60 40c-16-4-24-16-22-28 14 2 22 14 22 28zM60 40c16-4 24-16 22-28-14 2-22 14-22 28zM60 66c-18-2-28-14-28-28 16 2 26 14 28 28zM60 66c18-2 28-14 28-28-16 2-26 14-28 28zM60 92c-18-2-28-14-28-26 16 2 26 12 28 26zM60 92c18-2 28-14 28-26-16 2-26 12-28 26z"/></symbol>
+    <symbol id="g-estrela" viewBox="0 0 120 120"><path d="M60 10l12 38 38 12-38 12-12 38-12-38-38-12 38-12z"/><circle cx="60" cy="60" r="6"/></symbol>
+
+    <symbol id="i-agenda" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol>
+    <symbol id="i-escudo" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></symbol>
+    <symbol id="i-conversa" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 10h8M8 13h5"/></symbol>
+    <symbol id="i-telefone" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a1 1 0 0 1-1 1A16 16 0 0 1 4 5a1 1 0 0 1 1-1z"/></symbol>
+    <symbol id="i-insta" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6"/></symbol>
+    <symbol id="i-relogio" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-whats" viewBox="0 0 24 24"><path d="M12 3a9 9 0 0 0-7.7 13.6L3 21l4.5-1.2A9 9 0 1 0 12 3z"/><path d="M9.2 7.8c-.4 3.6 3.4 7.4 7 7l.8-1.6-2.2-1.1-1 .9a5 5 0 0 1-2.8-2.8l.9-1-1.1-2.2z"/></symbol>
+    <symbol id="i-pino" viewBox="0 0 24 24"><path d="M12 21s-7-6.5-7-12a7 7 0 0 1 14 0c0 5.5-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></symbol>
+    <symbol id="i-metro" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="14" rx="3"/><path d="M5 11h14M9 21l1.5-4M15 21l-1.5-4"/><circle cx="9" cy="14" r=".6"/><circle cx="15" cy="14" r=".6"/></symbol>
+    <symbol id="i-carro" viewBox="0 0 24 24"><path d="M4 16v-4l2-5h12l2 5v4z"/><path d="M4 12h16"/><circle cx="8" cy="16" r="2"/><circle cx="16" cy="16" r="2"/></symbol>
+    <symbol id="i-porta" viewBox="0 0 24 24"><path d="M6 21V3h12v18M3 21h18"/><circle cx="14.5" cy="12" r=".8"/></symbol>
+    <symbol id="i-mais" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-seta" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-pena" viewBox="0 0 24 24"><path d="M20 4C10 4 5 10 4 20"/><path d="M20 4c0 8-5 13-12 13"/><path d="M9 13h5"/></symbol>
+    <symbol id="i-traco" viewBox="0 0 24 24"><path d="M4 20c4-1 6-4 8-8s4-7 8-8"/><path d="M4 14c2 0 3-1 4-2"/></symbol>
+    <symbol id="i-preto" viewBox="0 0 24 24"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 3v18M4 7.5l16 9M20 7.5l-16 9"/></symbol>
+    <symbol id="i-olho" viewBox="0 0 24 24"><path d="M2 12c5-7 15-7 20 0-5 7-15 7-20 0z"/><circle cx="12" cy="12" r="3.5"/></symbol>
+    <symbol id="i-folha" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18"/><path d="M8 15c2-4 5-6 8-7M9 9h3"/></symbol>
+  </defs>
+</svg>
+
+<div class="demo-bar" role="note">Modelo de demonstração por Lumera Soluções • todos os dados são fictícios</div>
+
+<header class="topo">
+  <div class="topo__in wrap">
+    <a href="#inicio" class="topo__logo" aria-label="Véstig, voltar ao início">
+      <img src="assets/logo-vestig.png" alt="Véstig Estúdio de Tatuagem" width="880" height="668">
+    </a>
+    <nav class="topo__nav" aria-label="Principal">
+      <a href="#portfolio">Portfólio</a>
+      <a href="#estilos">Estilos</a>
+      <a href="#flash">Flash</a>
+      <a href="#processo">Processo</a>
+      <a href="#duvidas">Dúvidas</a>
+      <a href="#como-chegar">Como chegar</a>
+    </nav>
+    <a href="#orcamento" class="btn btn--primario btn--sm">Solicitar orçamento</a>
+  </div>
+</header>
+
+<main id="inicio">
+
+  <!-- HERO -->
+  <section class="hero wrap" aria-labelledby="hero-titulo">
+    <div class="hero__texto">
+      <h1 id="hero-titulo" class="hero__titulo">Tatuagens autorais.<br><span>Identidade em cada traço.</span></h1>
+      <p class="hero__sub">Transformamos suas ideias em tatuagens que carregam personalidade, significado e expressão.</p>
+      <div class="hero__acoes">
+        <a href="#orcamento" class="btn btn--primario">Solicitar orçamento</a>
+        <a href="#portfolio" class="btn btn--linha">Ver portfólio <svg class="ico" aria-hidden="true"><use href="#i-seta"/></svg></a>
+      </div>
+    </div>
+    <div class="hero__painel" aria-hidden="true">
+      <svg class="hero__emblema" viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice">
+        <rect width="400" height="500" fill="url(#listras)"/>
+        <circle cx="200" cy="230" r="168" class="em-anel"/>
+        <circle cx="200" cy="230" r="128" class="em-anel em-anel--b"/>
+        <path class="em-v" d="M44 70h68l88 170 42-80 16 32 70-122h28L200 400z"/>
+        <path class="em-traco" d="M30 480L370 40"/>
+      </svg>
+      <img class="hero__logo" src="assets/logo-vestig.png" alt="" width="880" height="668">
+    </div>
+  </section>
+
+  <!-- PORTFÓLIO -->
+  <section id="portfolio" class="secao portfolio wrap" aria-labelledby="port-titulo">
+    <p class="rotulo">01 / Portfólio</p>
+    <h2 id="port-titulo" class="titulo-secao">Traços únicos.</h2>
+
+    <div class="obras">
+      <figure class="obra obra--a revela">
+        <svg class="obra__arte" viewBox="0 0 300 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="300" height="400" fill="url(#listras)"/><circle cx="150" cy="170" r="112" class="obra__anel"/><use href="#g-peonia" x="80" y="100" width="140" height="140" class="obra__glifo"/></svg>
+        <figcaption class="obra__etiqueta"><strong>Ramo de peônia</strong><span>Fine line que acompanha o antebraço.</span></figcaption>
+      </figure>
+      <figure class="obra obra--b revela">
+        <svg class="obra__arte" viewBox="0 0 300 360" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="300" height="360" fill="url(#listras)"/><circle cx="150" cy="150" r="104" class="obra__anel"/><use href="#g-geo" x="85" y="85" width="130" height="130" class="obra__glifo"/></svg>
+        <figcaption class="obra__etiqueta"><strong>Geometria sólida</strong><span>Blackwork com contraste máximo.</span></figcaption>
+      </figure>
+      <figure class="obra obra--c revela">
+        <svg class="obra__arte" viewBox="0 0 300 440" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="300" height="440" fill="url(#listras)"/><circle cx="150" cy="190" r="116" class="obra__anel"/><use href="#g-olho" x="75" y="115" width="150" height="150" class="obra__glifo"/></svg>
+        <figcaption class="obra__etiqueta"><strong>Olhar profundo</strong><span>Realismo com sombra e textura.</span></figcaption>
+      </figure>
+      <figure class="obra obra--d revela">
+        <svg class="obra__arte" viewBox="0 0 300 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="300" height="420" fill="url(#listras)"/><circle cx="150" cy="180" r="112" class="obra__anel"/><use href="#g-serpente" x="80" y="110" width="140" height="140" class="obra__glifo"/></svg>
+        <figcaption class="obra__etiqueta"><strong>Serpente em movimento</strong><span>Projeto autoral criado do zero.</span></figcaption>
+      </figure>
+      <figure class="obra obra--e revela">
+        <svg class="obra__arte" viewBox="0 0 300 360" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="300" height="360" fill="url(#listras)"/><circle cx="150" cy="150" r="104" class="obra__anel"/><use href="#g-lua" x="85" y="85" width="130" height="130" class="obra__glifo"/></svg>
+        <figcaption class="obra__etiqueta"><strong>Lua e constelação</strong><span>Delicada, discreta e cheia de sentido.</span></figcaption>
+      </figure>
+      <figure class="obra obra--f revela">
+        <svg class="obra__arte" viewBox="0 0 300 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="300" height="400" fill="url(#listras)"/><circle cx="150" cy="170" r="112" class="obra__anel"/><use href="#g-cristal" x="80" y="100" width="140" height="140" class="obra__glifo"/></svg>
+        <figcaption class="obra__etiqueta"><strong>Cristal facetado</strong><span>Linhas precisas em composição compacta.</span></figcaption>
+      </figure>
+    </div>
+    <p class="nota">Ilustrações provisórias: cada cartão será trocado pela foto real do trabalho.</p>
+  </section>
+
+  <!-- ESTILOS -->
+  <section id="estilos" class="secao estilos wrap" aria-labelledby="estilos-titulo">
+    <h2 id="estilos-titulo" class="titulo-secao titulo-secao--dir">Estilos e possibilidades.</h2>
+    <div class="bento">
+      <article class="cel cel--autoral revela">
+        <svg class="cel__ico" aria-hidden="true"><use href="#i-pena"/></svg>
+        <h3>Tatuagens autorais</h3>
+        <p>Projetos personalizados, desenvolvidos a partir das suas ideias e referências. Um desenho que só existe na sua pele.</p>
+        <a href="#orcamento" class="cel__link">Contar minha ideia <svg class="ico" aria-hidden="true"><use href="#i-seta"/></svg></a>
+      </article>
+      <article class="cel cel--listras revela">
+        <svg class="cel__ico" aria-hidden="true"><use href="#i-traco"/></svg>
+        <h3>Fine line</h3>
+        <p>Linhas finas e composições minimalistas, para quem quer delicadeza.</p>
+      </article>
+      <article class="cel revela">
+        <svg class="cel__ico" aria-hidden="true"><use href="#i-preto"/></svg>
+        <h3>Blackwork</h3>
+        <p>Tinta preta explorando contrastes, formas e preenchimentos.</p>
+      </article>
+      <article class="cel revela">
+        <svg class="cel__ico" aria-hidden="true"><use href="#i-olho"/></svg>
+        <h3>Realismo</h3>
+        <p>Profundidade, sombras e texturas em cada detalhe.</p>
+      </article>
+      <article class="cel cel--escuro revela">
+        <svg class="cel__ico" aria-hidden="true"><use href="#i-folha"/></svg>
+        <h3>Flash tattoo</h3>
+        <p>Desenhos prontos do estúdio, disponíveis para escolher e tatuar.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- FLASH -->
+  <section id="flash" class="secao flash" aria-labelledby="flash-titulo">
+    <div class="wrap">
+      <h2 id="flash-titulo" class="titulo-secao">Flash disponível.</h2>
+      <p class="intro">Escolha um desenho pronto e tatue sem esperar a criação de um projeto novo. Cada flash é tatuado uma única vez.</p>
+    </div>
+    <ul class="flash__trilho" aria-label="Desenhos flash disponíveis">
+      <li><button class="flash__item" type="button" data-demo="No site real, este botão reservaria o flash Nº 03 Sálvia e abriria a conversa no WhatsApp do estúdio."><span class="flash__papel"><svg aria-hidden="true"><use href="#g-salvia"/></svg></span><span class="flash__nome"><b>Nº 03</b> Sálvia</span></button></li>
+      <li><button class="flash__item" type="button" data-demo="No site real, este botão reservaria o flash Nº 07 Sol interior e abriria a conversa no WhatsApp do estúdio."><span class="flash__papel"><svg aria-hidden="true"><use href="#g-sol"/></svg></span><span class="flash__nome"><b>Nº 07</b> Sol interior</span></button></li>
+      <li><button class="flash__item" type="button" data-demo="No site real, este botão reservaria o flash Nº 11 Cume e abriria a conversa no WhatsApp do estúdio."><span class="flash__papel"><svg aria-hidden="true"><use href="#g-montanha"/></svg></span><span class="flash__nome"><b>Nº 11</b> Cume</span></button></li>
+      <li><button class="flash__item" type="button" data-demo="No site real, este botão reservaria o flash Nº 14 Maré e abriria a conversa no WhatsApp do estúdio."><span class="flash__papel"><svg aria-hidden="true"><use href="#g-onda"/></svg></span><span class="flash__nome"><b>Nº 14</b> Maré</span></button></li>
+      <li><button class="flash__item" type="button" data-demo="No site real, este botão reservaria o flash Nº 19 Chave antiga e abriria a conversa no WhatsApp do estúdio."><span class="flash__papel"><svg aria-hidden="true"><use href="#g-chave"/></svg></span><span class="flash__nome"><b>Nº 19</b> Chave antiga</span></button></li>
+      <li><button class="flash__item" type="button" data-demo="No site real, este botão reservaria o flash Nº 22 Estrela guia e abriria a conversa no WhatsApp do estúdio."><span class="flash__papel"><svg aria-hidden="true"><use href="#g-estrela"/></svg></span><span class="flash__nome"><b>Nº 22</b> Estrela guia</span></button></li>
+    </ul>
+  </section>
+
+  <!-- PROCESSO -->
+  <section id="processo" class="secao processo wrap" aria-labelledby="proc-titulo">
+    <p class="rotulo">02 / Processo</p>
+    <h2 id="proc-titulo" class="titulo-secao">Da ideia à pele.</h2>
+    <ol class="passos">
+      <li class="passo revela"><span class="passo__num" aria-hidden="true">01</span><h3>Ideia</h3><p>Você conta o que quer, envia referências e indica o local do corpo.</p></li>
+      <li class="passo revela"><span class="passo__num" aria-hidden="true">02</span><h3>Desenho</h3><p>Criamos um projeto exclusivo e ajustamos com você até ficar do seu jeito.</p></li>
+      <li class="passo revela"><span class="passo__num" aria-hidden="true">03</span><h3>Agendamento</h3><p>Com o orçamento aprovado, você escolhe a data e reserva seu horário.</p></li>
+      <li class="passo revela"><span class="passo__num" aria-hidden="true">04</span><h3>Sessão</h3><p>Ambiente tranquilo, material descartável e orientação completa de cuidados.</p></li>
+    </ol>
+  </section>
+
+  <!-- SOBRE -->
+  <section id="sobre" class="secao sobre wrap" aria-labelledby="sobre-titulo">
+    <div class="sobre__frase revela">
+      <h2 id="sobre-titulo" class="sobre__titulo">Véstig vem de vestígio: aquilo que permanece.</h2>
+      <p>Somos um estúdio autoral, urbano e contemporâneo. Cada tatuagem nasce de uma conversa, porque o que fica na sua pele precisa ter a sua história.</p>
+    </div>
+    <ul class="sobre__itens">
+      <li class="revela"><svg class="ico-grande" aria-hidden="true"><use href="#i-agenda"/></svg><div><h3>Atendimento com hora marcada</h3><p>Seu horário é só seu, sem fila e sem pressa.</p></div></li>
+      <li class="revela"><svg class="ico-grande" aria-hidden="true"><use href="#i-escudo"/></svg><div><h3>Biossegurança em cada etapa</h3><p>Agulhas e materiais descartáveis, abertos na sua frente.</p></div></li>
+      <li class="revela"><svg class="ico-grande" aria-hidden="true"><use href="#i-conversa"/></svg><div><h3>Primeira tatuagem? Pode vir</h3><p>Explicamos cada passo para você chegar tranquilo.</p></div></li>
+    </ul>
+  </section>
+
+  <!-- FAIXA LILÁS -->
+  <section class="faixa" aria-label="Slogan">
+    <p class="faixa__texto">O que te marca, vira arte.</p>
+  </section>
+
+  <!-- DÚVIDAS -->
+  <section id="duvidas" class="secao duvidas wrap" aria-labelledby="duv-titulo">
+    <h2 id="duv-titulo" class="titulo-secao">Perguntas frequentes.</h2>
+    <div class="acordeao">
+      <details>
+        <summary>Tatuagem dói muito?<svg class="ico" aria-hidden="true"><use href="#i-mais"/></svg></summary>
+        <p>A sensação varia de pessoa para pessoa e de acordo com a região do corpo. Durante a sessão fazemos pausas sempre que você precisar.</p>
+      </details>
+      <details>
+        <summary>Vou fazer minha primeira tatuagem. Como me preparo?<svg class="ico" aria-hidden="true"><use href="#i-mais"/></svg></summary>
+        <p>Durma bem, faça uma refeição antes e venha com roupa que deixe a região livre. Evite bebida alcoólica no dia anterior. O resto a gente explica com calma.</p>
+      </details>
+      <details>
+        <summary>Como funciona o orçamento?<svg class="ico" aria-hidden="true"><use href="#i-mais"/></svg></summary>
+        <p>Você envia a ideia, o local do corpo e o tamanho aproximado. Respondemos com o valor e uma estimativa de sessões, sem compromisso.</p>
+      </details>
+      <details>
+        <summary>Preciso pagar sinal?<svg class="ico" aria-hidden="true"><use href="#i-mais"/></svg></summary>
+        <p>Sim. O sinal confirma o seu horário e cobre a criação do desenho. Ele é descontado do valor final da tatuagem.</p>
+      </details>
+      <details>
+        <summary>Quais cuidados devo ter depois?<svg class="ico" aria-hidden="true"><use href="#i-mais"/></svg></summary>
+        <p>Você sai do estúdio com as orientações por escrito: limpeza, hidratação, proteção do sol e o que evitar nas primeiras semanas.</p>
+      </details>
+      <details>
+        <summary>Qual a idade mínima?<svg class="ico" aria-hidden="true"><use href="#i-mais"/></svg></summary>
+        <p>Tatuamos apenas maiores de 18 anos, com documento com foto no dia da sessão.</p>
+      </details>
+    </div>
+  </section>
+
+  <!-- COMO CHEGAR -->
+  <section id="como-chegar" class="secao chegar wrap" aria-labelledby="chegar-titulo">
+    <div class="mapa">
+      <svg class="mapa__svg" viewBox="0 0 840 560" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Mapa ilustrado: o estúdio fica na Rua das Gravuras, em frente à Praça das Artes, perto da Avenida Central e da Estação Central do metrô.">
+        <rect width="840" height="560" class="m-rua"/>
+        <!-- quadras -->
+        <g class="m-quadra">
+          <rect x="0" y="0" width="200" height="104"/><rect x="240" y="0" width="360" height="104"/><rect x="640" y="0" width="200" height="104"/>
+          <rect x="0" y="136" width="200" height="116"/><rect x="240" y="136" width="360" height="116"/><rect x="640" y="136" width="200" height="116"/>
+          <rect x="0" y="296" width="200" height="116"/><rect x="640" y="296" width="200" height="116"/>
+          <rect x="0" y="444" width="200" height="116"/><rect x="240" y="444" width="360" height="116"/><rect x="640" y="444" width="200" height="116"/>
+        </g>
+        <rect x="240" y="296" width="360" height="116" class="m-praca"/>
+        <rect x="240" y="296" width="360" height="116" fill="url(#listras)"/>
+        <text x="420" y="360" class="m-rotulo" text-anchor="middle">Praça das Artes</text>
+        <!-- rua principal -->
+        <rect x="0" y="252" width="840" height="44" class="m-principal"/>
+        <text x="420" y="281" class="m-nome-principal" text-anchor="middle">RUA DAS GRAVURAS</text>
+        <!-- ruas secundárias -->
+        <text x="620" y="58" class="m-rotulo" transform="rotate(-90 620 58)" text-anchor="middle">Av. Central</text>
+        <text x="220" y="194" class="m-rotulo" transform="rotate(-90 220 194)" text-anchor="middle">Rua do Ateliê</text>
+        <text x="420" y="125" class="m-rotulo" text-anchor="middle">Rua Nanquim</text>
+        <text x="320" y="433" class="m-rotulo" text-anchor="middle">Rua Aquarela</text>
+        <!-- metrô -->
+        <g transform="translate(620 428)"><circle r="17" class="m-metro"/><text y="6" class="m-metro-txt" text-anchor="middle">M</text></g>
+        <text x="590" y="478" class="m-rotulo m-rotulo--forte" text-anchor="end">Estação Central</text>
+        <!-- pino do estúdio -->
+        <g class="m-pino" transform="translate(420 142)">
+          <path d="M0 0c-22 0-40 18-40 40 0 30 40 70 40 70s40-40 40-70C40 18 22 0 0 0z"/>
+          <circle cx="0" cy="40" r="13" class="m-pino-miolo"/>
+        </g>
+        <g transform="translate(472 160)"><rect width="104" height="34" class="m-etiqueta"/><text x="52" y="24" class="m-etiqueta-txt" text-anchor="middle">VÉSTIG</text></g>
+      </svg>
+    </div>
+
+    <div class="chegar__painel revela">
+      <h2 id="chegar-titulo" class="titulo-secao">Como chegar.</h2>
+      <address class="chegar__endereco">
+        <svg class="ico-grande" aria-hidden="true"><use href="#i-pino"/></svg>
+        <span>Rua das Gravuras, 000, sala 2<br>Centro, Sua Cidade - UF<br>CEP 00000-000</span>
+      </address>
+      <ul class="chegar__lista">
+        <li><svg class="ico" aria-hidden="true"><use href="#i-metro"/></svg><span><b>Metrô:</b> 5 minutos a pé da Estação Central, saída Av. Central.</span></li>
+        <li><svg class="ico" aria-hidden="true"><use href="#i-carro"/></svg><span><b>De carro:</b> estacionamento conveniado na Rua Nanquim.</span></li>
+        <li><svg class="ico" aria-hidden="true"><use href="#i-porta"/></svg><span><b>Na chegada:</b> portão preto em frente à Praça das Artes. Toque o interfone 2.</span></li>
+      </ul>
+      <a href="#" class="btn btn--linha" data-demo="No site real, este botão abriria a rota até o estúdio no Google Maps ou no Waze.">Abrir no mapa <svg class="ico" aria-hidden="true"><use href="#i-seta"/></svg></a>
+    </div>
+  </section>
+
+  <!-- ORÇAMENTO -->
+  <section id="orcamento" class="secao orcamento" aria-labelledby="orc-titulo">
+    <div class="orcamento__in wrap">
+      <div class="orcamento__info">
+        <p class="rotulo">03 / Orçamento</p>
+        <h2 id="orc-titulo" class="titulo-secao">Conte sua ideia.</h2>
+        <p class="intro">Responda em poucos campos e receba o orçamento pelo WhatsApp.</p>
+        <ul class="contatos">
+          <li><svg class="ico-grande" aria-hidden="true"><use href="#i-telefone"/></svg><div><span>WhatsApp</span><a href="#" data-demo="No site real, este link abriria uma conversa no WhatsApp do estúdio.">(00) 00000-0000</a></div></li>
+          <li><svg class="ico-grande" aria-hidden="true"><use href="#i-insta"/></svg><div><span>Instagram</span><a href="#" data-demo="No site real, este link abriria o perfil do estúdio no Instagram.">@vestig.estudio</a></div></li>
+          <li><svg class="ico-grande" aria-hidden="true"><use href="#i-relogio"/></svg><div><span>Atendimento</span><p>Terça a sábado, das 10h às 20h. Somente com hora marcada.</p></div></li>
+        </ul>
+        <a href="#" class="btn btn--whats" data-demo="No site real, este botão abriria uma conversa no WhatsApp do estúdio com a mensagem: Olá! Vi o site da Véstig e quero fazer uma tatuagem."><svg class="ico ico--whats" aria-hidden="true"><use href="#i-whats"/></svg>Chamar no WhatsApp</a>
+      </div>
+
+      <form class="form" id="form-orcamento" novalidate>
+        <div class="campo">
+          <label for="f-nome">Nome</label>
+          <input id="f-nome" name="nome" type="text" autocomplete="name" required>
+          <p class="campo__erro" id="e-nome" hidden>Diga como podemos te chamar.</p>
+        </div>
+        <div class="campo">
+          <label for="f-whats">WhatsApp</label>
+          <input id="f-whats" name="whatsapp" type="tel" inputmode="tel" autocomplete="tel" placeholder="(00) 00000-0000" required>
+          <p class="campo__erro" id="e-whats" hidden>Informe um número com DDD.</p>
+        </div>
+        <div class="campo">
+          <label for="f-estilo">Estilo</label>
+          <select id="f-estilo" name="estilo">
+            <option>Ainda não sei</option>
+            <option>Tatuagem autoral</option>
+            <option>Fine line</option>
+            <option>Blackwork</option>
+            <option>Realismo</option>
+            <option>Flash tattoo</option>
+          </select>
+        </div>
+        <div class="campo campo--meio">
+          <label for="f-local">Local do corpo</label>
+          <input id="f-local" name="local" type="text" placeholder="Ex.: antebraço">
+        </div>
+        <div class="campo campo--meio">
+          <label for="f-tamanho">Tamanho aproximado</label>
+          <input id="f-tamanho" name="tamanho" type="text" placeholder="Ex.: 10 cm">
+        </div>
+        <div class="campo campo--cheio">
+          <label for="f-ideia">Sua ideia</label>
+          <textarea id="f-ideia" name="ideia" rows="4" required aria-describedby="h-ideia"></textarea>
+          <p class="campo__ajuda" id="h-ideia">O que você quer tatuar e o que essa ideia significa para você.</p>
+          <p class="campo__erro" id="e-ideia" hidden>Conte um pouco da sua ideia.</p>
+        </div>
+        <button type="submit" class="btn btn--primario btn--cheio">Solicitar orçamento</button>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="rodape">
+  <div class="rodape__in wrap">
+    <img class="rodape__logo" src="assets/logo-vestig.png" alt="Véstig Estúdio de Tatuagem" width="880" height="668" loading="lazy">
+    <nav class="rodape__nav" aria-label="Rodapé">
+      <a href="#portfolio">Portfólio</a>
+      <a href="#estilos">Estilos</a>
+      <a href="#flash">Flash</a>
+      <a href="#processo">Processo</a>
+      <a href="#duvidas">Dúvidas</a>
+      <a href="#como-chegar">Como chegar</a>
+    </nav>
+    <div class="rodape__redes">
+      <a href="#como-chegar"><svg class="ico" aria-hidden="true"><use href="#i-pino"/></svg>Rua das Gravuras, 000, Centro</a>
+      <a href="#" data-demo="No site real, este link abriria o perfil do estúdio no Instagram."><svg class="ico" aria-hidden="true"><use href="#i-insta"/></svg>@vestig.estudio</a>
+      <a href="#" data-demo="No site real, este link abriria uma conversa no WhatsApp do estúdio."><svg class="ico" aria-hidden="true"><use href="#i-telefone"/></svg>(00) 00000-0000</a>
+    </div>
+  </div>
+  <p class="rodape__base wrap">© <span id="ano">2026</span> Véstig Estúdio de Tatuagem. Modelo de demonstração por Lumera Soluções, marca fictícia.</p>
+</footer>
+
+<a href="#" class="whats-fixo" data-demo="No site real, este botão abriria uma conversa no WhatsApp do estúdio com a mensagem: Olá! Vi o site da Véstig e quero fazer uma tatuagem." aria-label="Chamar no WhatsApp"><svg class="ico--whats" aria-hidden="true"><use href="#i-whats"/></svg><span>Chamar no WhatsApp</span></a>
+
+<dialog class="aviso" id="aviso" aria-labelledby="aviso-titulo">
+  <h2 id="aviso-titulo">Modelo de demonstração</h2>
+  <p id="aviso-texto"></p>
+  <button type="button" class="btn btn--primario" id="aviso-fechar">Entendi</button>
+</dialog>
+
+<script src="script.js"></script>
+</body>
+</html>

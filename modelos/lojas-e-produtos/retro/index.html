@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Garimô</title>
+<link rel="icon" href="garimo-g.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@1,9..144,700..900,100,1&family=Rubik:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: informal e observadora, bem-humorada — alguém puxando uma peça da arara e dizendo por que vale a prova.
+   IDEA: loja de rua setentista: placa na fachada com etiqueta pendurada, listras onduladas, cabides e etiquetas de papel.
+   PICTURE: a placa original da marca, com uma pequena etiqueta presa na moldura.
+   COLOUR/TYPE: musgo, creme, laranja queimado, mel (+ marrom das listras). Nome sempre pela arte do logo; títulos em Fraunces Black Italic suave (o mais próximo da Candice na web) com sombra laranja; texto em Rubik.
+   LAYOUT: faixas cheias alternando creme e musgo, separadas por ondas listradas; cards em forma de etiqueta. */
+:root{color-scheme:light dark;--moss:#29432B;--cream:#EFE0B9;--orange:#C65225;--honey:#FFB748;--brown:#9D644A;--bg:light-dark(#EFE0B9,#1a2a1b);--ink:light-dark(#29432B,#EFE0B9);--paper:light-dark(#f8eed2,#223524);--mute:light-dark(#5a5236,#d3c49d);--line:light-dark(#d8c38f,#3b543a);--deep:#29432B}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Rubik,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fraunces,"Cooper Black",Georgia,serif;font-style:italic;font-weight:900;font-variation-settings:"SOFT" 100,"WONK" 1;line-height:1.05;letter-spacing:-.01em;text-wrap:balance;margin:0;text-shadow:.06em .06em 0 var(--orange)}
+h2{font-size:clamp(34px,4.8vw,54px)}
+a{color:inherit}
+.band{padding:clamp(48px,7vw,100px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.lead{font-size:17px;color:var(--mute);max-width:62ch}
+.ph{border-bottom:1.5px dashed currentColor;opacity:.75}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 24px;border-radius:999px;font-weight:600;text-decoration:none;border:2px solid currentColor;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:4px 4px 0 var(--orange)}
+.btn:focus-visible,a:focus-visible{outline:3px solid var(--honey);outline-offset:3px}
+.btn.solid{background:var(--honey);color:#29432B;border-color:var(--honey)}
+.btn svg{width:18px;height:18px;flex:none}
+.wave{display:block;width:100%;height:clamp(34px,5vw,64px)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <g id="wv"><path d="M0 18C200 40 400-4 600 18S1000 40 1200 18V0H0Z" fill="#29432B"/><g fill="none" stroke-width="9.6"><path d="M0 26C200 48 400 4 600 26S1000 48 1200 26" stroke="#FFB748"/><path d="M0 35C200 57 400 13 600 35S1000 57 1200 35" stroke="#C65225"/><path d="M0 44C200 66 400 22 600 44S1000 66 1200 44" stroke="#9D644A"/></g></g>
+    <symbol id="fl" viewBox="-12 -12 24 24"><g fill="currentColor"><ellipse cy="-5.5" rx="2.6" ry="5.2"/><ellipse cy="-5.5" rx="2.6" ry="5.2" transform="rotate(60)"/><ellipse cy="-5.5" rx="2.6" ry="5.2" transform="rotate(120)"/><ellipse cy="-5.5" rx="2.6" ry="5.2" transform="rotate(180)"/><ellipse cy="-5.5" rx="2.6" ry="5.2" transform="rotate(240)"/><ellipse cy="-5.5" rx="2.6" ry="5.2" transform="rotate(300)"/></g><circle r="2.2" fill="#EFE0B9"/></symbol>
+    <symbol id="hg" viewBox="0 0 80 46"><path d="M40 24v-7a7 7 0 1 1 7-7" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/><path d="M40 24 4 42h72z" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linejoin="round"/></symbol>
+  </defs>
+</svg>
+
+<style>
+.note{background:var(--orange);color:#fff7e6;font-size:13px;text-align:center;padding:8px 16px}
+header{position:sticky;top:0;z-index:20;background:var(--moss);color:var(--cream)}
+header .wrap{display:flex;align-items:center;gap:20px;min-height:66px;padding:0 max(5vw,16px);max-width:none}
+.logo{display:block;line-height:0}.logo img{height:44px;width:auto}
+nav{display:flex;gap:2px;margin-left:auto;flex-wrap:wrap}
+nav a{text-decoration:none;font-size:15px;padding:10px 12px;border-radius:999px}
+nav a:hover{background:#ffffff14;color:var(--honey)}
+header .btn{min-height:42px;padding:0 18px;font-size:15px}
+@media(max-width:880px){nav{display:none}header .btn{margin-left:auto}.logo img{height:38px}}
+</style>
+<div class="note">Modelo de portfólio: horário e avaliações são ilustrativos; os dados de contato aparecem tracejados.</div>
+<header><div class="wrap">
+  <a class="logo" href="#inicio"><img src="garimo-nome.webp" alt="Garimô" width="124" height="44"></a>
+  <nav aria-label="Seções"><a href="#sobre">Sobre</a><a href="#arara">Na arara</a><a href="#avaliacoes">Avaliações</a><a href="#horario">Horário</a><a href="#onde">Onde estamos</a></nav>
+  <a class="btn solid" data-tel href="#contato"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 3h4l2 5-3 2a12 12 0 0 0 6 6l2-3 5 2v4a2 2 0 0 1-2 2A18 18 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg>Ligar</a>
+</div></header>
+
+<style>
+.hero{background:var(--bg)}
+.stage{position:relative;width:min(640px,88vw);margin:clamp(20px,4vw,44px) auto 0}
+.placa{width:100%;height:auto;display:block;filter:drop-shadow(0 18px 22px #1a2a1b40)}
+.etq{position:absolute;right:-3%;top:62%;width:clamp(124px,22%,150px);transform-origin:50% 0;animation:sway 6s ease-in-out infinite}
+.etq .fio{display:block;width:40px;height:44px;margin:0 auto -4px;overflow:visible}
+.etq div{background:#f8eed2;color:#29432B;border:2.5px solid var(--orange);border-radius:12px 12px 16px 16px;padding:24px 12px 14px;text-align:center;position:relative;box-shadow:3px 3px 0 var(--honey);font-size:13px;line-height:1.35}
+.etq div::before{content:"";position:absolute;left:50%;top:8px;width:10px;height:10px;margin-left:-5px;border-radius:50%;background:#29432B;box-shadow:0 0 0 2px var(--honey)}
+.etq b{display:block;font:italic 900 19px/1.05 Fraunces,serif;font-variation-settings:"SOFT" 100,"WONK" 1;color:var(--orange);margin-bottom:4px}
+@keyframes sway{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(3deg)}}
+.hero .copy{text-align:center;padding:clamp(28px,4vw,44px) max(5vw,16px) clamp(40px,5vw,64px)}
+.hero h1{font-size:clamp(34px,5.4vw,60px)}
+.hero p{margin:14px auto 26px;max-width:46ch;font-size:18px;color:var(--mute)}
+.btns{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+@media(max-width:560px){.stage{margin-bottom:96px}.etq{right:-2%;top:70%}.etq div{padding:22px 8px 12px}.etq b{font-size:16px}}
+</style>
+<section class="hero" id="inicio">
+  <svg class="wave" viewBox="0 0 1200 70" preserveAspectRatio="none" aria-hidden="true"><use href="#wv"/></svg>
+  <div class="stage">
+    <img class="placa" src="garimo-placa.webp" alt="Placa da Garimô: nome em letras arredondadas creme com sombra laranja, moldura verde-musgo e flores" width="1000" height="841">
+    <div class="etq">
+      <svg class="fio" viewBox="0 0 40 44" aria-hidden="true"><path d="M8 0C10 18 30 22 20 42" fill="none" stroke="#9D644A" stroke-width="2" stroke-linecap="round"/></svg>
+      <div><b>Achado!</b>Garimpada com cuidado. Agora é sua vez de dar história pra ela.</div>
+    </div>
+  </div>
+  <div class="copy">
+    <h1>Achados pra vestir do seu jeito</h1>
+    <p>Brechó de roupas e acessórios. Vintage, estampas e peças de segunda mão escolhidas uma a uma.</p>
+    <div class="btns">
+      <a class="btn solid" data-tel href="#contato"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 3h4l2 5-3 2a12 12 0 0 0 6 6l2-3 5 2v4a2 2 0 0 1-2 2A18 18 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg>Ligar pra loja</a>
+      <a class="btn" data-rota href="#onde" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s7-7 7-12a7 7 0 0 0-14 0c0 5 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>Como chegar</a>
+    </div>
+  </div>
+</section>
+
+<style>
+.sobre{background:var(--deep);color:var(--cream)}
+.sobre .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(28px,6vw,90px);align-items:center}
+.sobre .lead{color:#e3d5ae}
+.sobre p{margin:18px 0 0}
+.bubble{position:relative;background:#1e3523;border:4px solid var(--cream);border-radius:50%/48%;aspect-ratio:1.4;display:grid;place-items:center;align-content:center;gap:10px;max-width:440px;width:100%;margin:0 auto;box-shadow:8px 8px 0 var(--honey);padding:0 12%}
+.bubble img{width:100%;height:auto}
+.bubble small{font-size:14px;color:#e3d5ae;text-align:center}
+@media(max-width:780px){.sobre .wrap{grid-template-columns:minmax(0,1fr)}.bubble{max-width:300px}}
+</style>
+<svg class="wave" viewBox="0 0 1200 70" preserveAspectRatio="none" aria-hidden="true" style="background:var(--bg)"><use href="#wv" transform="translate(0 70) scale(1 -1)"/></svg>
+<section class="band sobre" id="sobre"><div class="wrap">
+  <div>
+    <h2>De garimpar pra Garimô</h2>
+    <p class="lead">A Garimô é uma loja de roupas com curadoria de peças vintage e de segunda mão. O nome vem de garimpar e é aquela reação de quem tira da arara uma peça que valeu a busca.</p>
+    <p class="lead">Aqui o clima é setentista e bem-humorado: estampas marcantes, jeans de cortes variados e acessórios que mudam a cara de um look. É só chegar, mexer na arara e provar o que chamar sua atenção.</p>
+  </div>
+  <div class="bubble" aria-hidden="true"><img src="garimo-nome.webp" alt="" width="640" height="228"><small>o som de quem achou a peça certa</small></div>
+</div></section>
+<svg class="wave" viewBox="0 0 1200 70" preserveAspectRatio="none" aria-hidden="true" style="background:var(--bg)"><use href="#wv"/></svg>
+
+<style>
+.arara .head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:40px}
+.rod{height:14px;border-radius:7px;background:var(--brown);margin:0 -10px;position:relative;z-index:0}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;margin-top:-18px;position:relative}
+.card{position:relative;padding-top:46px}
+.card>.hook{position:absolute;top:0;left:50%;width:62px;height:36px;margin-left:-31px;color:var(--brown);z-index:2}
+.card>.cord{position:absolute;left:50%;top:32px;width:2px;height:36px;margin-left:-1px;background:var(--brown);z-index:2}
+.card>.mini{display:none;position:absolute;top:4px;left:50%;width:120px;height:10px;margin-left:-60px;border-radius:5px;background:var(--brown);z-index:1}
+.card article{position:relative;z-index:1;background:var(--paper);border:2px solid var(--line);border-radius:26px 26px 18px 18px;overflow:hidden;height:100%;display:flex;flex-direction:column}
+.card .art{aspect-ratio:1/1;position:relative;display:grid;place-items:center}
+.card .art::before{content:"";position:absolute;top:13px;left:50%;width:16px;height:16px;margin-left:-8px;border-radius:50%;background:var(--bg);box-shadow:0 0 0 3px #f8eed2,inset 0 1px 2px #0004}
+.card .art{padding-top:26px}.card .art svg{width:72%;height:auto}
+.card .art small{position:absolute;left:12px;bottom:12px;font-size:12px;background:#f8eed2e6;color:#29432B;padding:4px 10px;border-radius:999px}
+.card .txt{padding:18px 20px 22px}
+.card h3{font-size:25px;margin-bottom:8px}
+.card p{margin:0;font-size:15px;color:var(--mute)}
+@media(max-width:1000px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:0;row-gap:30px}.rod{display:none}.card>.mini{display:block}}
+@media(max-width:500px){.grid{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band arara" id="arara"><div class="wrap">
+  <div class="head">
+    <h2>O que tem na arara</h2>
+    <p class="lead" style="margin:0;max-width:44ch">O garimpo muda sempre. Cada peça é escolhida pelo estilo, pelo estado e por aquele detalhe que faz valer a prova.</p>
+  </div>
+  <div class="rod" aria-hidden="true"></div>
+  <div class="grid" id="cards"></div>
+</div></section>
+
+<style>
+.revs{background:var(--paper);border-top:2px solid var(--line)}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:36px}
+.rev{margin:0;padding:28px;border-radius:22px;background:var(--bg);border:2px solid var(--line);display:flex;flex-direction:column;gap:16px}
+.stars{display:flex;gap:3px}.stars svg{width:20px;height:20px}
+.rev blockquote{margin:0;font-size:17px;flex:1}
+.rev figcaption{font-size:15px;font-weight:600}
+@media(max-width:860px){.grid3{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band revs" id="avaliacoes"><div class="wrap">
+  <h2>Quem já garimpou com a gente</h2>
+  <p class="lead">Cada achado sai daqui com uma história nova. Olha só o que andam contando por aí.</p>
+  <div class="grid3" id="revs"></div>
+</div></section>
+
+<style>
+.info{background:var(--deep);color:var(--cream)}
+.info .lead{color:#e3d5ae;margin:14px 0 0}
+.info .row{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,5vw,72px);align-items:center;margin-top:32px}
+.hours{list-style:none;margin:0;padding:0;border-top:2px dashed #efe0b955}
+.hours li{display:flex;justify-content:space-between;gap:16px;padding:14px 8px;border-bottom:2px dashed #efe0b955}
+.hours li>span:last-child{white-space:nowrap;font-weight:500}
+.hours li.off>span:last-child{color:#cdbf98;font-weight:400}
+.hours li.today{background:#ffb7481c;font-weight:600}
+.hours li.today>span:first-child::after{content:" · hoje";color:var(--honey);font-weight:500}
+.map{position:relative;border-radius:26px 26px 0 0;overflow:hidden;min-height:300px;background:#e6d3a3}
+.map svg{position:absolute;inset:0;width:100%;height:100%}
+.addr{background:var(--honey);color:#29432B;border-radius:0 0 26px 26px;padding:22px 24px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.addr address{font-style:normal;font-size:17px;max-width:36ch;font-weight:500}
+.addr .btn.solid{background:#29432B;color:#EFE0B9;border-color:#29432B}
+@media(max-width:860px){.info .row{grid-template-columns:minmax(0,1fr)}}
+</style>
+<svg class="wave" viewBox="0 0 1200 70" preserveAspectRatio="none" aria-hidden="true" style="background:var(--paper)"><use href="#wv" transform="translate(0 70) scale(1 -1)"/></svg>
+<section class="band info" id="horario"><div class="wrap">
+  <h2>Quando a loja abre</h2>
+  <p class="lead">Confira o horário antes de sair de casa e garanta seu garimpo perfeito.</p>
+  <div class="row">
+    <ul class="hours" id="hours"></ul>
+    <div id="onde">
+      <div class="map" aria-hidden="true">
+        <svg viewBox="0 0 600 300" preserveAspectRatio="xMidYMid slice">
+          <rect width="600" height="300" fill="#e6d3a3"/>
+          <g fill="#d6bf88"><rect x="20" y="16" width="150" height="80" rx="10"/><rect x="210" y="16" width="170" height="80" rx="10"/><rect x="420" y="16" width="160" height="80" rx="10"/><rect x="20" y="136" width="150" height="150" rx="10"/><rect x="420" y="136" width="160" height="60" rx="10"/><rect x="420" y="226" width="160" height="60" rx="10"/></g>
+          <rect x="210" y="136" width="170" height="150" rx="10" fill="#8aa07a"/>
+          <g color="#FFB748"><use href="#fl" x="226" y="246" width="26" height="26"/><use href="#fl" x="340" y="150" width="22" height="22" color="#C65225"/></g>
+          <g stroke="#f8eed2" stroke-width="18" fill="none"><path d="M0 116h600M190 0v300M400 0v300"/></g>
+          <path d="M60 300C120 232 250 228 295 190" stroke="#C65225" stroke-width="5" stroke-dasharray="2 11" stroke-linecap="round" fill="none"/>
+          <g transform="translate(295 190)"><ellipse cy="6" rx="18" ry="6" fill="#29432B" opacity=".3"/><path d="M0 0c-6-14-22-24-22-40a22 22 0 0 1 44 0c0 16-16 26-22 40z" fill="#29432B"/><use href="#fl" x="-12" y="-52" width="24" height="24" color="#FFB748"/></g>
+        </svg>
+      </div>
+      <div class="addr">
+        <address data-k="endereco"><span class="ph">Rua e número, bairro, cidade</span></address>
+        <a class="btn solid" data-rota href="#onde" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l18-8-8 18-2-8z"/></svg>Traçar rota</a>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<style>
+footer{background:var(--deep);color:var(--cream);padding:0 0 28px;border-top:2px dashed #efe0b940}
+footer .cols{display:grid;grid-template-columns:auto repeat(2,minmax(0,1fr));gap:clamp(28px,5vw,64px);align-items:center;padding:44px max(5vw,16px) 0;max-width:1240px;margin:0 auto}
+footer .flogo img{width:clamp(170px,17vw,220px);height:auto;display:block}
+footer h3{font:600 15px Rubik,sans-serif;color:var(--honey);text-shadow:none;margin-bottom:12px}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+footer a{text-decoration:none}footer a:hover{text-decoration:underline;color:var(--honey)}
+.legal{margin:40px 0 0;padding:20px max(5vw,16px) 0;border-top:2px dashed #efe0b940;font-size:13px;color:#cdbf98;text-align:center}
+@media(max-width:760px){footer .cols{grid-template-columns:minmax(0,1fr);text-align:center}footer .flogo img{margin:0 auto}}
+</style>
+<footer id="contato">
+  <div class="cols">
+    <a class="flogo" href="#inicio"><img src="garimo-nome.webp" alt="Garimô" width="640" height="228"></a>
+    <div><h3>Fale com a loja</h3><ul>
+      <li>Telefone: <a data-tel href="#contato"><span class="ph">telefone da loja</span></a></li>
+      <li>WhatsApp: <a data-wpp href="#contato" target="_blank" rel="noopener"><span class="ph">número do WhatsApp</span></a></li>
+      <li>Instagram: <a data-ig href="#contato" target="_blank" rel="noopener"><span class="ph">@perfil da Garimô</span></a></li>
+    </ul></div>
+    <div><h3>Passe aqui</h3><ul>
+      <li><a data-rota href="#onde" target="_blank" rel="noopener" data-k="endereco"><span class="ph">Rua e número, bairro, cidade</span></a></li>
+      <li><a href="#horario">Ver horário</a></li>
+    </ul></div>
+  </div>
+  <p class="legal">© <span id="ano">2026</span> Lumera Soluções em parceria com Garimô.</p>
+</footer>
+
+<script>
+{
+/* ====== DADOS DA GARIMÔ ======
+   Contato vazio continua tracejado. Horário e avaliações abaixo são ilustrativos: troque pelos reais quando tiver. */
+const LOJA = {
+  telefone: "",     // com DDD
+  whatsapp: "",     // com DDD
+  instagram: "",    // sem @
+  endereco: "",     // endereço completo (usado na rota do Google Maps)
+  avaliacoes: [
+    { texto: "Entrei só pra dar uma olhadinha e saí com uma camisa estampada que parece ter sido feita pra mim. Peças em ótimo estado e um atendimento que dá vontade de voltar.", autor: "Marina S." },
+    { texto: "Procurava um jeans de cintura alta fazia meses e achei aqui, no primeiro garimpo. A arara é bem organizada e dá pra provar tudo com calma.", autor: "Lucas A." },
+    { texto: "Quando vi o colete, soltei um “Garimô!” sem perceber. Lugar com clima delicioso e cheio de acessórios diferentes. Já virou parada obrigatória.", autor: "Renata F." }
+  ],
+  horario: { Segunda: "10h às 19h", Terça: "10h às 19h", Quarta: "10h às 19h", Quinta: "10h às 19h", Sexta: "10h às 19h", Sábado: "10h às 16h", Domingo: "Fechado" }
+};
+
+const fl = (x, y, s, c) => `<use href="#fl" x="${x}" y="${y}" width="${s}" height="${s}" color="${c}"/>`;
+const CATS = [
+  { t: "Estampas marcantes", d: "Florais, geométricos e aquelas estampas que ninguém esquece. Uma peça e o look já tem assunto.", bg: "#FFB748",
+    g: `<path d="M22 14h56l20 22-12 11-8-7v70H22V40l-8 7-12-11z" fill="#C65225"/>${fl(28,30,18,"#EFE0B9")}${fl(56,54,20,"#FFB748")}${fl(30,78,16,"#29432B")}${fl(62,92,14,"#EFE0B9")}<path d="M40 14l10 12 10-12" stroke="#29432B" stroke-width="2.5" fill="none"/>` },
+  { t: "Jeans de vários cortes", d: "Cintura alta, reto, flare, mais largo ou mais justo. Vale provar mais de um até achar o seu.", bg: "#29432B",
+    g: `<path d="M26 8h48l6 104H56l-6-62-6 62H20z" fill="#5d7fa3"/><path d="M26 8h48v10H26z" fill="#4a6a8c"/><path d="M50 18v30M30 30q8 6 14 0M70 30q-8 6-14 0" stroke="#FFB748" stroke-width="2" stroke-dasharray="4 3" fill="none"/><circle cx="50" cy="13" r="2.5" fill="#FFB748"/>` },
+  { t: "Acessórios", d: "Lenços, cintos, bolsas e óculos: o detalhe pequeno que muda a cara do look inteiro.", bg: "#C65225",
+    g: `<path d="M34 46v-10a16 16 0 0 1 32 0v10" stroke="#EFE0B9" stroke-width="5" fill="none"/><rect x="16" y="46" width="68" height="54" rx="12" fill="#EFE0B9"/><rect x="42" y="62" width="16" height="10" rx="3" fill="#FFB748"/>` },
+  { t: "Vintage e segunda mão", d: "Peças com história, garimpadas com cuidado e prontas pra ganhar uma nova fase com você.", bg: "#EFE0B9",
+    g: `<path d="M30 12h40l4 26H26z" fill="#29432B"/><path d="M26 38h48l18 74H8z" fill="#9D644A"/><path d="M14 74h72M11 88h78" stroke="#FFB748" stroke-width="5"/><path d="M12 81h76" stroke="#C65225" stroke-width="5"/>` }
+];
+const esc = s => String(s).replace(/[&<>"']/g, m => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+
+document.getElementById("cards").innerHTML = CATS.map(c => `
+  <div class="card"><span class="mini"></span><svg class="hook" viewBox="0 0 80 46" aria-hidden="true"><use href="#hg"/></svg><span class="cord"></span>
+    <article><div class="art" style="background:${c.bg}"><svg viewBox="0 0 100 120" aria-hidden="true">${c.g}</svg><small>Troque por foto à luz natural</small></div>
+    <div class="txt"><h3>${esc(c.t)}</h3><p>${esc(c.d)}</p></div></article>
+  </div>`).join("");
+
+const cores = ["#C65225", "#FFB748", "#9D644A", "#C65225", "#FFB748"];
+const stars = `<div class="stars" role="img" aria-label="5 de 5">${cores.map(c => `<svg viewBox="0 0 24 24" style="color:${c}"><use href="#fl" width="24" height="24"/></svg>`).join("")}</div>`;
+document.getElementById("revs").innerHTML = LOJA.avaliacoes.map(r => `
+  <figure class="rev">${stars}
+    <blockquote>${r.texto ? esc(r.texto) : '<span class="ph">Avaliação de cliente</span>'}</blockquote>
+    <figcaption>${r.autor ? esc(r.autor) : '<span class="ph">Nome do cliente</span>'}</figcaption>
+  </figure>`).join("");
+
+const dias = Object.keys(LOJA.horario), hoje = (new Date().getDay() + 6) % 7;
+document.getElementById("hours").innerHTML = dias.map((d, i) => {
+  const h = LOJA.horario[d], off = /fechad/i.test(h);
+  return `<li class="${i === hoje ? "today" : ""} ${off ? "off" : ""}"><span>${d}</span><span>${h ? esc(h) : '<span class="ph">abre às … · fecha às …</span>'}</span></li>`;
+}).join("");
+
+for (const el of document.querySelectorAll("[data-k]")) { const v = LOJA[el.dataset.k]; if (v) el.textContent = v; }
+const br = s => { const n = s.replace(/\D/g, ""); return n.startsWith("55") ? n : "55" + n; };
+if (LOJA.telefone) for (const a of document.querySelectorAll("[data-tel]")) { a.href = "tel:+" + br(LOJA.telefone); if (a.closest("footer")) a.textContent = LOJA.telefone; }
+const rotas = document.querySelectorAll("[data-rota]");
+if (LOJA.endereco) { const u = "https://www.google.com/maps/dir/?api=1&destination=" + encodeURIComponent(LOJA.endereco); for (const a of rotas) a.href = u; }
+else for (const a of rotas) a.removeAttribute("target");
+if (LOJA.whatsapp) { const a = document.querySelector("[data-wpp]"); a.href = "https://wa.me/" + br(LOJA.whatsapp); a.textContent = LOJA.whatsapp; }
+if (LOJA.instagram) { const a = document.querySelector("[data-ig]"), h = LOJA.instagram.replace(/^@/, ""); a.href = "https://instagram.com/" + encodeURIComponent(h); a.textContent = "@" + h; }
+document.getElementById("ano").textContent = new Date().getFullYear();
+}
+</script>
+</body>
+</html>

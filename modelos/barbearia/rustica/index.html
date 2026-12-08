@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Santa Navalha · Modelo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#faf6ef,#141110);--ink:light-dark(#1a1412,#f3ebe0);--mute:light-dark(#5e534c,#b9ab9f);
+--red:#c41f1c;--red2:#8e1513;--cream:#f0e2c4;--coal:#161211;--acc:light-dark(#b01b19,#f2615b);--blue:light-dark(#b01b19,#f0e2c4);--line:light-dark(#e6ddd0,#2e2622);--card:light-dark(#fff,#1b1715);--tile:light-dark(#f1e9dc,#1f1a17)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(48px,6vw,88px) max(5vw,16px)}
+h1,h2,h3{font-family:"Big Shoulders Display",Impact,sans-serif;font-weight:900;line-height:1.02;margin:0;text-wrap:balance;letter-spacing:.01em}
+h2{font-size:clamp(34px,4.6vw,52px);margin-bottom:14px}
+.lead{font-size:17px;color:var(--mute);max-width:62ch;margin:0 0 28px}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border-radius:999px;font-weight:600;text-decoration:none;border:2px solid currentColor;transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}.btn:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.btn.solid{background:var(--cream);color:var(--coal);border-color:var(--cream)}
+.btn svg{width:20px;height:20px;flex:none}
+/* header */
+header{position:sticky;top:0;z-index:10;background:var(--coal);color:var(--cream);border-bottom:2px solid var(--red)}
+.nav{display:flex;align-items:center;gap:20px;padding:10px max(5vw,16px);max-width:1240px;margin:0 auto}
+.logo{margin-right:auto;display:flex;align-items:center;text-decoration:none;}
+.logo img{height:44px;width:auto;display:block}
+.nav nav{display:flex;gap:18px;font-weight:500;font-size:15px}
+.nav nav a{text-decoration:none;opacity:.9}.nav nav a:hover{opacity:1;text-decoration:underline}
+.nav .btn{min-height:42px;padding:0 18px;font-size:15px}
+@media(max-width:860px){.nav nav{display:none}}
+/* hero */
+.hero{background:radial-gradient(ellipse 75% 85% at 50% 35%,#dc2b25 0%,#c41f1c 52%,#8e1513 100%);color:var(--coal);padding:clamp(24px,4vw,56px) max(5vw,16px) clamp(40px,5vw,72px);text-align:center}
+.hero h1{margin:0}
+.brand{--em:clamp(150px,24vw,290px);display:flex;flex-direction:column;align-items:center}
+.brand .em{width:min(100%,calc(var(--em)*1.5));height:auto;display:block;filter:drop-shadow(0 10px 22px rgba(0,0,0,.3))}
+.brand .wm{width:min(100%,clamp(280px,56vw,640px));height:auto;display:block;margin-top:clamp(18px,2.6vw,34px);filter:drop-shadow(0 8px 20px rgba(0,0,0,.3))}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.kick{font-weight:700;font-size:clamp(17px,1.8vw,20px);margin:14px 0 20px}
+.tag{font-weight:500;font-size:clamp(18px,2vw,22px);margin:0 auto 20px;max-width:34ch}
+.rate{display:inline-flex;align-items:center;gap:10px;background:var(--coal);color:var(--cream);border:0;border-radius:999px;padding:8px 16px 8px 10px;font-size:15px;margin-bottom:24px;text-decoration:none}
+.rate b{background:var(--cream);color:#8e1513;border-radius:999px;padding:2px 10px;font-size:16px}
+.stars{color:var(--cream);letter-spacing:2px}
+.ctas{display:flex;flex-wrap:wrap;gap:12px}
+.hero .ctas{justify-content:center}
+.hero .btn.solid,#trabalhos .btn.solid{background:var(--coal);color:var(--cream);border-color:var(--coal)}
+.hero .btn{border-color:var(--coal);color:var(--coal)}
+@media(prefers-reduced-motion:reduce){.btn{transition:none}html{scroll-behavior:auto}}
+/* ambiente */
+.amb{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.amb figure{margin:0;border-radius:18px;overflow:hidden;position:relative;background:#000;aspect-ratio:9/14}
+.amb img{width:100%;height:100%;object-fit:cover;display:block}
+.amb figcaption{position:absolute;left:10px;bottom:10px;background:rgba(20,16,18,.82);color:#fff;font-size:13px;padding:4px 11px;border-radius:999px}
+@media(max-width:760px){.amb{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.demo-bar{background:var(--coal);color:var(--cream);font-size:13px;text-align:center;padding:7px 16px;border-bottom:1px solid #2e2622}
+.demo-bar b{font-weight:700}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:var(--coal);color:var(--cream);padding:12px 18px;border-radius:12px;font-size:15px;max-width:min(92vw,460px);box-shadow:0 12px 30px rgba(0,0,0,.35);opacity:0;pointer-events:none;transition:.25s;z-index:50;text-align:center}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+@media(prefers-reduced-motion:reduce){.toast{transition:none}}
+.gal figure svg{display:block;width:100%;height:100%}
+.gal figcaption b{display:block;font-size:15px}
+/* sobre */
+.about{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:start}
+.facts{display:grid;gap:12px;margin:0;padding:0;list-style:none}
+.facts li{display:flex;gap:14px;align-items:flex-start;background:var(--tile);border-radius:14px;padding:16px 18px}
+.facts svg{width:26px;height:26px;flex:none;color:var(--acc);margin-top:1px}
+.facts b{display:block}
+.facts span{color:var(--mute);font-size:15px}
+@media(max-width:760px){.about{grid-template-columns:1fr}}
+/* serviços */
+#servicos{background:var(--tile)}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:22px;scrollbar-width:thin}
+.tabs button{flex:none;font:600 15px "Instrument Sans",sans-serif;min-height:44px;padding:0 18px;border-radius:999px;border:2px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--red);border-color:var(--red);color:#fff}
+.board{background:var(--card);border-radius:20px;padding:clamp(18px,3vw,36px);border:1px solid var(--line)}
+.board h3{font-size:30px;margin-bottom:4px}
+.board .sub{color:var(--mute);margin:0 0 18px;font-size:15px}
+.menu{list-style:none;margin:0;padding:0;columns:2 340px;column-gap:48px}
+.menu li{break-inside:avoid;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;padding:14px 0;border-bottom:1px dashed var(--line)}
+.menu .n{font-weight:600}
+.menu .p{white-space:nowrap;font-weight:700;text-align:right}
+.menu .p small{font-weight:500;color:var(--mute);font-size:13px;margin-right:4px}
+.menu .d{grid-column:1/-1;color:var(--mute);font-size:14px;white-space:nowrap}
+.note{font-size:14px;color:var(--mute);margin:18px 0 0}
+#servicos .note{padding-inline-start:calc(clamp(18px,3vw,36px) + 1px)}
+.note a{color:var(--blue);font-weight:600}
+/* fachada */
+/* galeria */
+#trabalhos{background:radial-gradient(ellipse 80% 120% at 50% 0%,#dc2b25,#c41f1c 55%,#8e1513);color:var(--coal)}
+#trabalhos .lead{color:var(--coal)}
+.ghead{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:16px}
+.arrows{display:flex;gap:10px;margin-bottom:28px}
+.arrows button{width:48px;height:48px;border-radius:50%;border:2px solid var(--coal);background:transparent;color:var(--coal);font-size:22px;cursor:pointer;display:grid;place-items:center}
+.arrows button:hover{background:var(--coal);color:var(--cream);border-color:var(--coal)}
+.gal{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px;scrollbar-width:thin;scrollbar-color:#fff3 transparent;margin:0;list-style:none;padding-left:0}
+.gal li{flex:0 0 clamp(220px,24vw,300px);scroll-snap-align:start;margin:0}
+.gal figure{margin:0;border-radius:18px;overflow:hidden;background:#000;position:relative;aspect-ratio:9/16}
+.gal img{width:100%;height:100%;object-fit:cover;display:block}
+.gal figcaption{position:absolute;left:12px;right:12px;bottom:12px;background:rgba(22,18,17,.88);color:var(--cream);font-size:13px;padding:10px 14px;border-radius:12px;line-height:1.35}
+.credit{font-size:14px;margin:14px 0 0}
+.credit a{color:var(--coal);font-weight:700}
+/* avaliações */
+.revhead{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:16px;margin-bottom:28px}
+.score{display:flex;align-items:center;gap:14px}
+.score strong{font-family:"Big Shoulders Display",sans-serif;font-size:64px;line-height:1;color:var(--acc)}
+.score span{color:var(--mute);font-size:15px;line-height:1.4}
+.reviews{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px}
+.rev{margin:0;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:26px;display:flex;flex-direction:column;gap:18px;position:relative}
+.rev::before{content:"“";font-family:"Big Shoulders Display",sans-serif;font-size:90px;line-height:.6;color:var(--acc);opacity:.9;height:34px}
+.rev blockquote{margin:0;font-size:16.5px;white-space:pre-line}
+.rev figcaption{margin-top:auto;font-weight:700;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.rev figcaption span{font-weight:500;color:var(--mute);font-size:14px}
+/* horário + local */
+.visit{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(20px,4vw,48px)}
+.hours{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:clamp(20px,3vw,32px)}
+.status{display:inline-flex;align-items:center;gap:8px;font-weight:600;margin-bottom:16px;font-size:15px}
+.status i{width:10px;height:10px;border-radius:50%;background:#2e9e5b}
+.status.off i{background:#c03a3a}
+.hours table{width:100%;border-collapse:collapse}
+.hours td{padding:11px 0;border-bottom:1px solid var(--line)}
+.hours td:last-child{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;font-weight:600}
+.hours tr.today td{color:var(--acc);font-weight:700}
+.loc{border-radius:20px;overflow:hidden;background:var(--card);border:1px solid var(--line);display:flex;flex-direction:column}
+.map{display:block;width:100%;height:auto;aspect-ratio:16/9;background:var(--tile)}
+.locinfo{padding:clamp(20px,3vw,28px);display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between}
+.addr{font-weight:600;font-size:17px;text-decoration:none}
+.addr span{display:block;font-weight:400;color:var(--mute);font-size:15px}
+.btn.red{background:var(--red);color:#fff;border-color:var(--red)}
+@media(max-width:820px){.visit{grid-template-columns:1fr}}
+/* rodapé */
+footer{background:var(--coal);color:#efe6da;border-top:3px solid var(--red);padding:clamp(40px,5vw,64px) max(5vw,16px) 28px}
+.foot{display:grid;grid-template-columns:minmax(0,1.3fr) repeat(2,minmax(0,1fr));gap:32px}
+.fbrand{display:inline-flex;flex-direction:column;align-items:center;text-align:center;gap:12px}
+.flogo{width:240px;height:auto;display:block}
+.foot h3{font-size:34px;color:#fff;margin-bottom:8px}
+.foot p{margin:0;color:#b9adb0}
+.foot h4{margin:0 0 12px;font-size:15px;color:#fff}
+.foot ul{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.foot a{text-decoration:none;color:#efe8e4}.foot a:hover{text-decoration:underline}
+.ci li{display:flex;gap:12px;align-items:flex-start;line-height:1.5}
+.ci svg{width:20px;height:20px;flex:none;color:#e8403a;margin-top:2px}
+.ci b{color:#fff;font-weight:600}
+.ci a{text-decoration:underline;text-decoration-color:rgba(240,226,196,.35);text-underline-offset:3px}
+.maphint{display:flex;align-items:center;gap:8px;margin:0;padding:12px clamp(16px,3vw,24px);font-size:15px;font-weight:600;color:var(--mute);border-bottom:1px solid var(--line)}
+.maphint svg{width:18px;height:18px;flex:none;color:var(--acc)}
+.foot>div:first-child{align-self:center}
+.fbar{display:block;text-align:left;margin:80px calc(-1 * max(5vw,16px)) 0;padding:20px max(2.5vw,16px) 0;border-top:1px solid #2e2629;color:#8f8286;font-size:13px}
+@media(max-width:760px){.foot{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="demo-bar">Modelo de demonstração por <b>Lumera Soluções</b>   •   todos os dados são fictícios</div>
+<header>
+  <div class="nav">
+    <a class="logo" href="#topo"><img src="img/wordmark-claro.png" alt="Santa Navalha" width="600" height="181"></a>
+    <nav aria-label="Seções"><a href="#sobre">Sobre</a><a href="#servicos">Serviços</a><a href="#trabalhos">Trabalhos</a><a href="#avaliacoes">Avaliações</a><a href="#visite">Horário e local</a></nav>
+    <a class="btn solid" href="#" data-demo="abre a agenda online da barbearia">Agendar</a>
+  </div>
+</header>
+
+<main id="topo">
+<section class="hero">
+  <div class="wrap">
+    <h1 class="brand"><svg class="em" viewBox="0 0 420 170" aria-hidden="true"><defs><g id="rz" transform="rotate(-24 210 92)"><rect x="40" y="82" width="170" height="20" rx="10" fill="#161211"/><circle cx="214" cy="92" r="11" fill="#161211"/><circle cx="214" cy="92" r="4" fill="#f0e2c4"/><path d="M226 75h140a17 17 0 0 1 0 34H226z" fill="#161211"/><path d="M310 75l8-11h13l-3 11z" fill="#161211"/><path d="M232 101h132" stroke="#f0e2c4" stroke-width="3"/><path d="M56 92h138" stroke="#f0e2c4" stroke-width="2.5" stroke-dasharray="2 10" stroke-linecap="round"/></g></defs><use href="#rz"/><use href="#rz" transform="translate(420 0) scale(-1 1)"/><circle cx="210" cy="92" r="26" fill="#f0e2c4" stroke="#161211" stroke-width="6"/><path d="M210 76l4.7 9.6 10.6 1.5-7.7 7.5 1.8 10.5-9.4-5-9.4 5 1.8-10.5-7.7-7.5 10.6-1.5z" fill="#c41f1c"/></svg><img class="wm" src="img/wordmark.png" alt="Santa Navalha" width="1200" height="362"></h1>
+    <p class="kick">Barbearia no Centro · Campinas</p>
+    <a class="rate" href="#avaliacoes"><b>4,9</b><span class="stars" aria-hidden="true">★★★★★</span> 120 avaliações no Google</a>
+    <div class="ctas">
+        <a class="btn solid" href="#" data-demo="abre a agenda online da barbearia"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Agendar online</a>
+        <a class="btn" href="#" data-demo="abre uma conversa no WhatsApp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z"/></svg>WhatsApp</a>
+        <a class="btn" href="#" data-demo="liga para a barbearia"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg>(00) 00000-0000</a>
+      </div>
+  </div>
+</section>
+
+<section class="band" id="sobre">
+  <div class="wrap about">
+    <div>
+      <h2>Corte, barba e cuidado num só lugar</h2>
+      <p class="lead">A Santa Navalha fica na Rua das Navalhas, no Centro de Campinas. Os serviços vão do corte do dia a dia à barba desenhada na navalha, passando por coloração e tratamentos capilares. Dá para chegar e entrar na fila por ordem de chegada ou marcar seu horário com antecedência.</p>
+      <div class="ctas"><a class="btn red" href="#" data-demo="abre a agenda online da barbearia">Ver agenda online</a></div>
+    </div>
+    <ul class="facts">
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.5 7.5L20 18M8.5 16.5L20 6"/></svg><div><b>Cabelo, barba e química</b><span>Cortes, barba, sobrancelha, luzes, platinado e progressiva.</span></div></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><div><b>Com hora marcada ou por ordem de chegada</b><span>Agende online ou pelo WhatsApp, ou passe direto na barbearia.</span></div></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2" y="6" width="20" height="13" rx="2"/><path d="M2 10h20M6 15h4"/></svg><div><b>Formas de pagamento</b><span>Dinheiro, cartão de crédito, cartão de débito e PIX.</span></div></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v20M3.3 7l17.4 10M20.7 7L3.3 17"/><path d="M9 3.5l3 2 3-2M9 20.5l3-2 3 2M3 10.5l3.2-1.7-.2-3.6M21 13.5l-3.2 1.7.2 3.6M3 13.5l3.2 1.7-.2 3.6M21 10.5l-3.2-1.7.2-3.6"/></svg><div><b>Ambiente climatizado</b><span>Wi-Fi, café e música enquanto você espera.</span></div></li>
+    </ul>
+  </div>
+</section>
+
+<section class="band" id="servicos">
+  <div class="wrap">
+    <h2>Serviços</h2>
+    <p class="lead">Valores "a partir de". O valor final pode variar conforme o comprimento e o estilo; confirme na hora de agendar.</p>
+    <div class="tabs" role="tablist" aria-label="Categorias de serviço" id="tabs"></div>
+    <div class="board" id="board" role="tabpanel" aria-live="polite"></div>
+    <p class="note">Combos e profissionais disponíveis na <a href="#" data-demo="abre a agenda online da barbearia">agenda online</a>.</p>
+  </div>
+</section>
+
+<section class="band" id="trabalhos">
+  <div class="wrap">
+    <div class="ghead">
+      <div><h2>Estilos da casa</h2><p class="lead">Do degradê à barba desenhada na navalha, os cortes que mais saem da cadeira da Santa Navalha.</p></div>
+      <div class="arrows"><button type="button" id="prev" aria-label="Estilos anteriores">‹</button><button type="button" id="next" aria-label="Próximos estilos">›</button></div>
+    </div>
+    <ul class="gal" id="gal" tabindex="0" aria-label="Estilos da casa"></ul>
+  </div>
+</section>
+
+<section class="band" id="avaliacoes">
+  <div class="wrap">
+    <div class="revhead">
+      <div><h2 style="margin:0">Quem senta na cadeira, volta</h2><p class="note" style="margin:6px 0 0">Avaliações ilustrativas para demonstração.</p></div>
+      <div class="score"><strong>4,9</strong><span><span class="stars" style="color:var(--acc)" aria-hidden="true">★★★★★</span><br>120 avaliações no Google</span></div>
+    </div>
+    <div class="reviews">
+      <figure class="rev"><blockquote>Corte impecável e atendimento sem pressa. O barbeiro entendeu exatamente o degradê que eu queria. Já marquei o próximo.</blockquote><figcaption>Rafael M. <span>Exemplo</span></figcaption></figure>
+      <figure class="rev"><blockquote>Ambiente muito agradável, café bom e a barba na navalha com toalha quente é outro nível. Recomendo.</blockquote><figcaption>Bruno S. <span>Exemplo</span></figcaption></figure>
+      <figure class="rev"><blockquote>Levo meu filho e saio os dois com corte novo. Pontuais no horário marcado e preço justo.</blockquote><figcaption>Diego A. <span>Exemplo</span></figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="visite" style="background:var(--tile)">
+  <div class="wrap">
+    <h2>Horário e localização</h2>
+    <p class="lead">Atendimento de segunda a sábado.</p>
+    <div class="visit">
+      <div class="hours">
+        <div class="status" id="status"><i></i><span>Horário de funcionamento</span></div>
+        <table><tbody id="hrs"></tbody></table>
+      </div>
+      <div class="loc">
+        <p class="maphint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>Toque no endereço para abrir a rota no Google Maps.</p>
+        <a href="#" data-demo="abre a rota no Google Maps" aria-label="Abrir rota no Google Maps">
+        <svg class="map" viewBox="0 0 640 360" aria-hidden="true">
+          <rect width="640" height="360" fill="currentColor" style="color:var(--tile)"/>
+          <g fill="none" stroke="currentColor" style="color:var(--line)" stroke-width="18">
+            <path d="M-20 70h680M-20 290h680M120 -20v400M300 -20v400M500 -20v400"/>
+          </g>
+          <g fill="currentColor" style="color:var(--card)" opacity=".9">
+            <rect x="140" y="88" width="140" height="70" rx="6"/><rect x="320" y="88" width="160" height="70" rx="6"/><rect x="520" y="88" width="120" height="70" rx="6"/><rect x="0" y="88" width="100" height="70" rx="6"/>
+            <rect x="140" y="214" width="140" height="58" rx="6"/><rect x="320" y="214" width="160" height="58" rx="6"/><rect x="0" y="214" width="100" height="58" rx="6"/><rect x="520" y="214" width="120" height="58" rx="6"/>
+          </g>
+          <path d="M-20 186h680" stroke="#c41f1c" stroke-width="30"/>
+          <path d="M-20 186h680" stroke="#fff" stroke-width="2" stroke-dasharray="14 12" opacity=".7"/>
+          <text x="24" y="182" fill="#fff" font-family="Instrument Sans,sans-serif" font-weight="700" font-size="14" dominant-baseline="middle" dy="4">Rua das Navalhas</text>
+          <ellipse cx="400" cy="186" rx="16" ry="5" fill="#000" opacity=".25"/>
+          <path d="M400 184c-16-20-26-32-26-46a26 26 0 0 1 52 0c0 14-10 26-26 46z" fill="#1b1416" stroke="#fff" stroke-width="3"/>
+          <circle cx="400" cy="138" r="9" fill="#fff"/>
+        </svg>
+        </a>
+        <div class="locinfo">
+          <a class="addr" href="#" data-demo="abre a rota no Google Maps">Rua das Navalhas, 100 — Centro<span>Campinas - SP, 13000-000</span></a>
+          <a class="btn red" href="#" data-demo="abre a rota no Google Maps"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 2l8 20-8-5-8 5z"/></svg>Traçar rota</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div><div class="fbrand"><img class="flogo" src="img/wordmark-claro.png" alt="Santa Navalha" width="600" height="181"><h3 class="sr">Santa Navalha Barbearia</h3></div></div>
+      <div><h4>Contato</h4><ul class="ci">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg><span><b>Telefone:</b> <a href="#" data-demo="liga para a barbearia">(00) 00000-0000</a></span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z"/><path d="M9 10h.01M12 10h.01M15 10h.01" stroke-linecap="round" stroke-width="2.6"/></svg><span><b>WhatsApp:</b> <a href="#" data-demo="abre uma conversa no WhatsApp">enviar mensagem</a></span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg><span><b>Instagram:</b> <a href="#" data-demo="abre o Instagram da barbearia">@santanavalha</a></span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span><a href="#" data-demo="abre a agenda online da barbearia">Agende seu horário online</a></span></li>
+      </ul></div>
+      <div><h4>Endereço</h4><ul class="ci">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg><span><a href="#" data-demo="abre a rota no Google Maps">Rua das Navalhas, 100<br>Centro, Campinas - SP - 13000-000</a></span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span><b>Horário de funcionamento:</b> segunda a sexta das 9h às 19h30 e aos sábados das 8h às 18h.</span></li>
+      </ul></div>
+    </div>
+  </div>
+  <small class="fbar">© Lumera Soluções · Modelo de demonstração. Santa Navalha é uma barbearia fictícia.</small>
+</footer>
+
+<script>
+{
+const S=[
+ {k:'Corte e barba',s:'O básico bem feito, com hora marcada.',i:[
+  ['Corte masculino',45,40],['Corte degradê',50,45],['Corte na tesoura',55,50],['Barba na navalha',40,30],['Corte + barba',80,70],['Pezinho',20,15],['Sobrancelha',15,15],['Corte infantil (até 10 anos)',40,30]]},
+ {k:'Cor e química',s:'Pigmentação, luzes e alisamentos.',i:[
+  ['Pigmentação de barba',40,40],['Luzes',150,90],['Platinado',220,180],['Progressiva',180,120],['Relaxamento',50,40]]},
+ {k:'Tratamentos',s:'Cuidados com cabelo, barba e pele.',i:[
+  ['Hidratação capilar',50,40],['Barboterapia com toalha quente',60,40],['Limpeza de pele',60,40],['Cera quente (nariz e orelha)',25,15],['Finalização com pomada',20,10]]}
+];
+const tabs=document.getElementById('tabs'),board=document.getElementById('board');
+const brl=v=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+const dur=m=>m>=60?(Math.floor(m/60)+'h'+(m%60?(' '+m%60+'min'):'')):m+' min';
+tabs.innerHTML=S.map((c,n)=>`<button role="tab" id="t${n}" aria-selected="${n===0}" data-n="${n}">${c.k}</button>`).join('');
+function show(n){
+ const c=S[n];
+ [...tabs.children].forEach((b,j)=>b.setAttribute('aria-selected',j===n));
+ board.setAttribute('aria-labelledby','t'+n);
+ board.innerHTML=`<h3>${c.k}</h3><p class="sub">${c.s}</p><ul class="menu">${c.i.map(([nm,p,d])=>`<li><span class="n">${nm}</span><span class="p">${p==null?'<small>sob</small>consulta':'<small>a partir de</small>'+brl(p)}</span><span class="d">${dur(d)}</span></li>`).join('')}</ul>`;
+}
+tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(+b.dataset.n)});
+tabs.addEventListener('keydown',e=>{const cur=[...tabs.children].findIndex(b=>b.getAttribute('aria-selected')==='true');let n=cur;if(e.key==='ArrowRight')n=(cur+1)%S.length;else if(e.key==='ArrowLeft')n=(cur-1+S.length)%S.length;else return;show(n);tabs.children[n].focus();tabs.children[n].scrollIntoView({block:'nearest',inline:'nearest'})});
+show(0);
+
+const IC={
+ maq:'<rect x="7" y="7" width="10" height="14" rx="3"/><path d="M6 3.5h12V7H6z"/><path d="M8 3.5V2M10 3.5V2M12 3.5V2M14 3.5V2M16 3.5V2"/><circle cx="12" cy="13" r="1.6"/>',
+ nav:'<path d="M4 15L14 5h5v3L9 18z"/><path d="M9 18l-4 4"/><path d="M15 9l-6 6"/>',
+ big:'<path d="M12 12c-2-3-5-4-8-2 0 3 3 5 6 4 1 0 2-1 2-2zm0 0c2-3 5-4 8-2 0 3-3 5-6 4-1 0-2-1-2-2z"/>',
+ tes:'<circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.5 7.5L20 18M8.5 16.5L20 6"/>',
+ pen:'<rect x="3" y="7" width="18" height="4" rx="1"/><path d="M5 11v6M8 11v6M11 11v6M14 11v6M17 11v6M20 11v4"/>',
+ pin:'<path d="M9 13h6l1 8H8z"/><path d="M8 13c-2-3-2-7 1-10h6c3 3 3 7 1 10"/>'};
+const ST=[['Degradê','Laterais batidas na máquina, transição suave.','maq','#161211','#f0e2c4'],['Barba na navalha','Contorno desenhado e acabamento com toalha quente.','nav','#c41f1c','#161211'],['Bigode e barba','Volume aparado e alinhado ao formato do rosto.','big','#f0e2c4','#c41f1c'],['Corte na tesoura','Mais comprimento em cima, textura natural.','tes','#161211','#c41f1c'],['Penteado','Finalização com pomada para o dia a dia.','pen','#c41f1c','#f0e2c4'],['Barboterapia','Hidratação e massagem para a barba.','pin','#f0e2c4','#161211']];
+const gal=document.getElementById('gal');
+gal.innerHTML=ST.map(([t,d,ic,bg,fg],n)=>`<li><figure><svg viewBox="0 0 300 533" role="img" aria-label="Ilustração: ${t}"><rect width="300" height="533" fill="${bg}"/><g opacity=".09" stroke="${fg}" stroke-width="22">${Array.from({length:14},(_,k)=>`<path d="M${-300+k*60} 533L${k*60} 0"/>`).join('')}</g><circle cx="150" cy="210" r="104" fill="none" stroke="${fg}" stroke-width="4" opacity=".5"/><g transform="translate(78 138) scale(6)" fill="none" stroke="${fg}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${IC[ic]}</g></svg><figcaption><b>${t}</b>${d}</figcaption></figure></li>`).join('');
+const toast=document.createElement('div');toast.className='toast';toast.setAttribute('role','status');document.body.appendChild(toast);let tt;
+document.addEventListener('click',e=>{const a=e.target.closest('[data-demo]');if(!a)return;e.preventDefault();toast.textContent='Modelo de demonstração: no site real, este botão '+a.dataset.demo+'.';toast.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove('on'),2800)});
+const step=d=>{const li=gal.querySelector('li');const w=li?li.getBoundingClientRect().width+16:300;gal.scrollBy({left:d*w,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})};
+document.getElementById('prev').addEventListener('click',()=>step(-1));
+document.getElementById('next').addEventListener('click',()=>step(1));
+gal.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();step(1)}else if(e.key==='ArrowLeft'){e.preventDefault();step(-1)}});
+
+const H=[['Domingo',null],['Segunda-feira',[9,19.5]],['Terça-feira',[9,19.5]],['Quarta-feira',[9,19.5]],['Quinta-feira',[9,19.5]],['Sexta-feira',[9,19.5]],['Sábado',[8,18]]];
+const fmt=h=>String(Math.floor(h)).padStart(2,'0')+':'+(h%1?'30':'00');
+const order=[1,2,3,4,5,6,0];
+const now=new Date();
+let today=now.getDay(),hr=now.getHours()+now.getMinutes()/60;
+try{const p=new Intl.DateTimeFormat('en-US',{timeZone:'America/Sao_Paulo',weekday:'short',hour:'numeric',minute:'numeric',hour12:false}).formatToParts(now);const g=t=>p.find(x=>x.type===t)?.value;today=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(g('weekday'));hr=(+g('hour')%24)+(+g('minute'))/60}catch(e){}
+document.getElementById('hrs').innerHTML=order.map(d=>`<tr class="${d===today?'today':''}"><td>${H[d][0]}${d===today?' (hoje)':''}</td><td>${H[d][1]?fmt(H[d][1][0])+' – '+fmt(H[d][1][1]):'Fechado'}</td></tr>`).join('');
+const st=document.getElementById('status'),t=H[today][1];
+const open=t&&hr>=t[0]&&hr<t[1];
+st.classList.toggle('off',!open);
+st.querySelector('span').textContent=open?'Aberto agora · fecha às '+fmt(t[1]):'Fechado agora';
+}
+</script>
+</body>
+</html>
