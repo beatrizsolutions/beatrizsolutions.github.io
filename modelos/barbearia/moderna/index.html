@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ritmo Barbearia | Seu corte, no seu ritmo.</title>
+<meta name="description" content="Corte, barba e acabamento com agendamento simples. Ritmo Barbearia, barbearia urbana de bairro. Modelo de demonstração.">
+<meta name="theme-color" content="#172729">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&family=Source+Sans+3:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a href="#inicio" class="pular">Pular para o conteúdo</a>
+
+<!-- Ícones de linha (traço arredondado), desenhados no código conforme as preferências do projeto -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-calendario" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4M8 14h2M14 14h2M8 17.5h2"/></symbol>
+    <symbol id="i-tesoura" viewBox="0 0 24 24"><circle cx="6" cy="6.5" r="2.8"/><circle cx="6" cy="17.5" r="2.8"/><path d="M8.3 8.2 20 18M8.3 15.8 20 6"/></symbol>
+    <symbol id="i-navalha" viewBox="0 0 24 24"><path d="M3 15.5 14.5 4a2.5 2.5 0 0 1 3.5 3.5L9 16.5"/><path d="M9 16.5 7.5 18H3v-2.5"/><path d="M13 19.5h8"/></symbol>
+    <symbol id="i-combo" viewBox="0 0 24 24"><circle cx="5.5" cy="6" r="2.4"/><circle cx="5.5" cy="15" r="2.4"/><path d="M7.5 7.4 15 13.5M7.5 13.6 15 7.5"/><path d="M14 19.5h7M17.5 16v7" transform="translate(0 -2.5)"/></symbol>
+    <symbol id="i-pente" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="5" rx="1.5"/><path d="M5.5 10v8M8.5 10v8M11.5 10v8M14.5 10v8M17.5 10v8"/></symbol>
+    <symbol id="i-relogio" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
+    <symbol id="i-cadeira" viewBox="0 0 24 24"><path d="M7 4h10v6.5H7zM5 10.5h14v4H5zM8 14.5V20M16 14.5V20M6 20h12"/></symbol>
+    <symbol id="i-cartao" viewBox="0 0 24 24"><rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="M3 10h18M7 15h4"/></symbol>
+    <symbol id="i-pessoa" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.8"/><path d="M4.5 20c1.2-3.8 4-5.6 7.5-5.6s6.3 1.8 7.5 5.6"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-pino" viewBox="0 0 24 24"><path d="M12 21s-6.5-6.2-6.5-11.2a6.5 6.5 0 0 1 13 0C18.5 14.8 12 21 12 21z"/><circle cx="12" cy="9.8" r="2.4"/></symbol>
+    <symbol id="i-whats" viewBox="0 0 24 24"><path d="M4 20l1.2-3.9A8.2 8.2 0 1 1 8 19z"/><path d="M9.2 8.6c.2-.5.6-.6 1-.6l.6 1.4-.6.9c.5 1.1 1.4 2 2.5 2.5l.9-.6 1.4.6c0 .4-.1.8-.6 1-1.9.8-5.8-3.1-5.2-5.2z"/></symbol>
+    <symbol id="i-insta" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="3.8"/><path d="M17 7h.01"/></symbol>
+    <symbol id="i-seta" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-espelho" viewBox="0 0 24 24"><rect x="6" y="2.5" width="12" height="15" rx="6"/><path d="M12 17.5V21M8 21h8M9.5 7.5l3-3M10 11l5-5"/></symbol>
+    <symbol id="i-antesdepois" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M12 4v16"/><path d="M6 15.5c.5-2 1.5-3 3-3M15 15.5c.5-2 1.5-3 3-3"/><circle cx="7.5" cy="9" r="1.6"/><circle cx="16.5" cy="9" r="1.6"/></symbol>
+  </defs>
+</svg>
+
+<div class="demo-bar" role="note">Modelo de demonstração por Lumera Soluções • todos os dados são fictícios</div>
+
+<header class="topo" id="topo">
+  <div class="wrap topo__linha">
+    <a href="#inicio" class="topo__logo" aria-label="Ritmo Barbearia, voltar ao início">
+      <img src="assets/logo-ritmo-fundo-escuro.png" alt="Ritmo Barbearia" width="799" height="338">
+    </a>
+    <nav class="topo__nav" aria-label="Principal">
+      <a href="#servicos">Serviços</a>
+      <a href="#equipe">Equipe</a>
+      <a href="#galeria">Galeria</a>
+      <a href="#contato">Contato</a>
+    </nav>
+    <a href="#agendar" class="btn btn--cobre btn--pequeno">Agendar meu horário</a>
+  </div>
+</header>
+
+<main id="inicio">
+
+  <!-- HERO -->
+  <section class="hero" aria-labelledby="hero-titulo">
+    <div class="wrap hero__grade">
+      <div class="hero__texto">
+        <p class="olho"><svg class="ico" aria-hidden="true"><use href="#i-relogio"/></svg>Terça a sábado, a partir das 9h</p>
+        <h1 id="hero-titulo">Seu corte, <span>no seu ritmo.</span></h1>
+        <p class="hero__sub">Corte e barba com hora marcada e resultado consistente, num ambiente confortável e sem formalidade.</p>
+        <div class="hero__acoes">
+          <a href="#agendar" class="btn btn--cobre"><svg class="ico" aria-hidden="true"><use href="#i-calendario"/></svg>Agendar meu horário</a>
+          <a href="#servicos" class="btn btn--linha">Ver serviços e preços</a>
+        </div>
+      </div>
+      <div class="hero__foto">
+        <svg class="hero__marca" viewBox="0 0 300 330" aria-hidden="true">
+          <path d="M4 330V4h112M4 150h134M150 4c50 0 88 38 88 74s-38 74-88 74M108 156l130 130"/>
+        </svg>
+        <img src="assets/fotos/barbeiro-em-acao.webp" alt="Barbeiro de avental finalizando um degradê na máquina, com o pente na outra mão" width="588" height="886" fetchpriority="high">
+      </div>
+    </div>
+  </section>
+
+  <!-- DIFERENCIAIS -->
+  <section class="faixa" aria-label="Por que agendar na Ritmo">
+    <ul class="wrap faixa__lista">
+      <li><svg class="ico-grande" aria-hidden="true"><use href="#i-calendario"/></svg><div><strong>Hora marcada de verdade</strong><span>Você chega e senta. Sem fila de espera.</span></div></li>
+      <li><svg class="ico-grande" aria-hidden="true"><use href="#i-pessoa"/></svg><div><strong>Atenção ao seu estilo</strong><span>O corte parte do seu rosto e da sua rotina.</span></div></li>
+      <li><svg class="ico-grande" aria-hidden="true"><use href="#i-cadeira"/></svg><div><strong>Ambiente confortável</strong><span>Clima de bairro, conversa boa e sem pressa.</span></div></li>
+      <li><svg class="ico-grande" aria-hidden="true"><use href="#i-cartao"/></svg><div><strong>Pague como preferir</strong><span>Pix, débito, crédito ou dinheiro.</span></div></li>
+    </ul>
+  </section>
+
+  <!-- SERVIÇOS -->
+  <section class="servicos" id="servicos" aria-labelledby="servicos-titulo">
+    <div class="wrap">
+      <h2 id="servicos-titulo" class="titulo-secao">Serviços para sair do jeito que você gosta</h2>
+      <div class="servicos__grade">
+        <article class="servico servico--destaque">
+          <svg class="ico-grande" aria-hidden="true"><use href="#i-combo"/></svg>
+          <h3>Corte + Barba</h3>
+          <p>Os dois serviços em uma visita, com acabamento completo.</p>
+          <p class="preco"><small>a partir de</small> R$ 70</p>
+          <a href="#agendar" class="btn btn--petroleo btn--pequeno" data-servico="combo">Agendar meu horário</a>
+        </article>
+        <article class="servico">
+          <svg class="ico-grande" aria-hidden="true"><use href="#i-tesoura"/></svg>
+          <h3>Corte masculino</h3>
+          <p>Cortes clássicos e atuais, ajustados ao seu estilo.</p>
+          <p class="preco"><small>a partir de</small> R$ 45</p>
+        </article>
+        <article class="servico">
+          <svg class="ico-grande" aria-hidden="true"><use href="#i-navalha"/></svg>
+          <h3>Barba</h3>
+          <p>Desenho e acabamento da barba, com toalha quente.</p>
+          <p class="preco"><small>a partir de</small> R$ 35</p>
+        </article>
+        <article class="servico">
+          <svg class="ico-grande" aria-hidden="true"><use href="#i-pente"/></svg>
+          <h3>Acabamento</h3>
+          <p>Contornos e manutenção entre um corte e outro.</p>
+          <p class="preco"><small>a partir de</small> R$ 25</p>
+        </article>
+      </div>
+      <p class="nota">Preços de exemplo. Os valores finais serão confirmados pela barbearia.</p>
+    </div>
+  </section>
+
+  <!-- AGENDAMENTO -->
+  <section class="agenda" id="agendar" aria-labelledby="agenda-titulo">
+    <div class="wrap">
+      <div class="agenda__cabeca">
+        <h2 id="agenda-titulo" class="titulo-secao">Escolha, marque e venha</h2>
+        <ol class="passos" aria-label="Etapas do agendamento">
+          <li data-passo="servico" class="is-ativo"><span>1</span>Serviço</li>
+          <li data-passo="barbeiro"><span>2</span>Barbeiro</li>
+          <li data-passo="data"><span>3</span>Data e hora</li>
+          <li data-passo="confirmar"><span>4</span>Confirmar</li>
+        </ol>
+      </div>
+
+      <form class="agenda__painel" id="form-agenda" novalidate>
+        <fieldset class="bloco" id="campo-servico" tabindex="-1">
+          <legend><svg class="ico" aria-hidden="true"><use href="#i-tesoura"/></svg>Serviço</legend>
+          <div class="opcoes">
+            <label class="opcao"><input type="radio" name="servico" value="corte" data-nome="Corte masculino" data-preco="45" data-min="40"><span class="opcao__corpo"><b>Corte masculino</b><small>40 min • R$ 45</small></span><svg class="ico opcao__check" aria-hidden="true"><use href="#i-check"/></svg></label>
+            <label class="opcao"><input type="radio" name="servico" value="barba" data-nome="Barba" data-preco="35" data-min="30"><span class="opcao__corpo"><b>Barba</b><small>30 min • R$ 35</small></span><svg class="ico opcao__check" aria-hidden="true"><use href="#i-check"/></svg></label>
+            <label class="opcao"><input type="radio" name="servico" value="combo" data-nome="Corte + Barba" data-preco="70" data-min="70"><span class="opcao__corpo"><b>Corte + Barba</b><small>70 min • R$ 70</small></span><svg class="ico opcao__check" aria-hidden="true"><use href="#i-check"/></svg></label>
+            <label class="opcao"><input type="radio" name="servico" value="acabamento" data-nome="Acabamento" data-preco="25" data-min="20"><span class="opcao__corpo"><b>Acabamento</b><small>20 min • R$ 25</small></span><svg class="ico opcao__check" aria-hidden="true"><use href="#i-check"/></svg></label>
+          </div>
+        </fieldset>
+
+        <fieldset class="bloco" id="campo-barbeiro" tabindex="-1">
+          <legend><svg class="ico" aria-hidden="true"><use href="#i-pessoa"/></svg>Barbeiro</legend>
+          <div class="opcoes">
+            <label class="opcao"><input type="radio" name="barbeiro" value="Caio Rezende"><span class="avatar avatar--p" aria-hidden="true">CR</span><span class="opcao__corpo"><b>Caio Rezende</b><small>Degradê e cortes curtos</small></span><svg class="ico opcao__check" aria-hidden="true"><use href="#i-check"/></svg></label>
+            <label class="opcao"><input type="radio" name="barbeiro" value="Davi Okumura"><span class="avatar avatar--p" aria-hidden="true">DO</span><span class="opcao__corpo"><b>Davi Okumura</b><small>Barba e navalha</small></span><svg class="ico opcao__check" aria-hidden="true"><use href="#i-check"/></svg></label>
+            <label class="opcao"><input type="radio" name="barbeiro" value="Wesley Amaral"><span class="avatar avatar--p" aria-hidden="true">WA</span><span class="opcao__corpo"><b>Wesley Amaral</b><small>Cabelo cacheado e crespo</small></span><svg class="ico opcao__check" aria-hidden="true"><use href="#i-check"/></svg></label>
+            <label class="opcao"><input type="radio" name="barbeiro" value="Sem preferência"><span class="avatar avatar--p avatar--livre" aria-hidden="true"><svg class="ico"><use href="#i-relogio"/></svg></span><span class="opcao__corpo"><b>Sem preferência</b><small>O primeiro horário livre</small></span><svg class="ico opcao__check" aria-hidden="true"><use href="#i-check"/></svg></label>
+          </div>
+        </fieldset>
+
+        <fieldset class="bloco" id="campo-data" tabindex="-1">
+          <legend><svg class="ico" aria-hidden="true"><use href="#i-calendario"/></svg>Data e hora</legend>
+          <div class="dias" id="dias" role="group" aria-label="Dia"></div>
+          <p class="bloco__rotulo" id="rotulo-horas">Horários livres</p>
+          <div class="horas" id="horas" role="group" aria-labelledby="rotulo-horas" aria-live="polite"></div>
+        </fieldset>
+
+        <aside class="resumo" aria-labelledby="resumo-titulo">
+          <h3 id="resumo-titulo">Seu agendamento</h3>
+          <div class="resumo__vivo" aria-live="polite">
+          <dl>
+            <div><dt>Serviço</dt><dd id="r-servico">Escolha um serviço</dd></div>
+            <div><dt>Barbeiro</dt><dd id="r-barbeiro">Escolha um barbeiro</dd></div>
+            <div><dt>Quando</dt><dd id="r-quando">Escolha dia e hora</dd></div>
+          </dl>
+          <p class="resumo__total"><span>Total</span><strong id="r-total">R$ 0</strong></p>
+          </div>
+          <p class="resumo__erro" id="r-erro" role="alert" hidden>Escolha serviço, barbeiro, dia e horário para confirmar.</p>
+          <button type="submit" class="btn btn--cobre btn--cheio">Confirmar agendamento</button>
+          <a href="#" class="resumo__whats" data-demo="No site real, este link abriria o WhatsApp da Ritmo com a mensagem: Olá! Quero agendar um horário.">Prefere conversar? <u>Chame no WhatsApp</u></a>
+        </aside>
+      </form>
+    </div>
+  </section>
+
+  <!-- EQUIPE -->
+  <section class="equipe" id="equipe" aria-labelledby="equipe-titulo">
+    <div class="wrap equipe__grade">
+      <div class="equipe__intro">
+        <h2 id="equipe-titulo" class="titulo-secao">Quem cuida do seu corte</h2>
+        <p>Três barbeiros, cada um com a mão mais forte num estilo. Na hora de agendar, você escolhe quem prefere.</p>
+      </div>
+      <ul class="equipe__lista">
+        <li class="pessoa">
+          <span class="avatar" aria-hidden="true"><svg viewBox="0 0 100 100"><path d="M18 100V18h30M18 56h36M58 18c18 0 30 12 30 24s-12 22-30 22M44 62l40 40"/></svg>CR</span>
+          <div><h3>Caio Rezende</h3><p>Degradê, navalhado e cortes curtos bem marcados.</p></div>
+        </li>
+        <li class="pessoa">
+          <span class="avatar" aria-hidden="true"><svg viewBox="0 0 100 100"><path d="M18 100V18h30M18 56h36M58 18c18 0 30 12 30 24s-12 22-30 22M44 62l40 40"/></svg>DO</span>
+          <div><h3>Davi Okumura</h3><p>Barba desenhada, toalha quente e acabamento na navalha.</p></div>
+        </li>
+        <li class="pessoa">
+          <span class="avatar" aria-hidden="true"><svg viewBox="0 0 100 100"><path d="M18 100V18h30M18 56h36M58 18c18 0 30 12 30 24s-12 22-30 22M44 62l40 40"/></svg>WA</span>
+          <div><h3>Wesley Amaral</h3><p>Cabelo cacheado e crespo, do volume ao corte rente.</p></div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- GALERIA E AMBIENTE -->
+  <section class="galeria" id="galeria" aria-labelledby="galeria-titulo">
+    <div class="wrap">
+      <h2 id="galeria-titulo" class="titulo-secao">Do primeiro passe da máquina ao espelho</h2>
+      <div class="galeria__grade">
+        <figure class="g g--espelho">
+          <img src="assets/fotos/cliente-no-espelho.webp" alt="Cliente de barba confere o corte no espelho de moldura cobre" width="587" height="886" loading="lazy">
+          <figcaption>O resultado conferido com calma, antes de você levantar.</figcaption>
+        </figure>
+        <figure class="g g--ferramentas">
+          <img src="assets/fotos/ferramentas-bancada.webp" alt="Máquinas, tesouras, pentes e pincel organizados sobre a bancada de mármore escuro" width="588" height="886" loading="lazy">
+          <figcaption>Ferramentas limpas e organizadas para cada cliente.</figcaption>
+        </figure>
+        <figure class="g g--ilustra">
+          <div class="cartao-ilustra" aria-hidden="true">
+            <svg viewBox="0 0 200 260"><circle cx="100" cy="118" r="70"/><use href="#i-antesdepois" x="52" y="70" width="96" height="96"/></svg>
+          </div>
+          <figcaption><b>Antes e depois</b>Transformações reais dos nossos clientes.</figcaption>
+        </figure>
+        <figure class="g g--ilustra g--ilustra-2">
+          <div class="cartao-ilustra" aria-hidden="true">
+            <svg viewBox="0 0 200 260"><circle cx="100" cy="118" r="70"/><use href="#i-cadeira" x="52" y="70" width="96" height="96"/></svg>
+          </div>
+          <figcaption><b>O salão</b>Cadeiras, espelhos e o cantinho de espera.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- AVALIAÇÕES -->
+  <section class="avaliacoes" aria-labelledby="avaliacoes-titulo">
+    <div class="wrap avaliacoes__grade">
+      <h2 id="avaliacoes-titulo" class="titulo-secao">Quem senta na cadeira, volta</h2>
+      <figure class="aval aval--grande">
+        <span class="selo">Exemplo</span>
+        <blockquote>“Marquei pelo site no almoço e às sete estava sentado. O Caio entendeu o degradê que eu queria sem eu precisar mostrar foto.”</blockquote>
+        <figcaption><b>Renan Tavares</b>cliente desde a inauguração</figcaption>
+      </figure>
+      <figure class="aval">
+        <span class="selo">Exemplo</span>
+        <blockquote>“Barba bem desenhada e toalha quente. Saí parecendo outra pessoa para a entrevista.”</blockquote>
+        <figcaption><b>Matheus Lins</b>cliente de barba</figcaption>
+      </figure>
+      <figure class="aval">
+        <span class="selo">Exemplo</span>
+        <blockquote>“Primeira barbearia que sabe cortar meu cacho sem alisar tudo. Ambiente tranquilo.”</blockquote>
+        <figcaption><b>Jefferson Moura</b>cliente do Wesley</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- CONTATO E MAPA -->
+  <section class="contato" id="contato" aria-labelledby="contato-titulo">
+    <div class="wrap contato__grade">
+      <div class="mapa">
+        <svg viewBox="0 0 560 420" role="img" aria-label="Mapa ilustrado: a Ritmo Barbearia fica na Rua das Palmeiras">
+          <rect width="560" height="420" class="mapa__fundo"/>
+          <g class="mapa__quadras">
+            <rect x="20" y="20" width="150" height="110" rx="10"/><rect x="190" y="20" width="160" height="110" rx="10"/><rect x="370" y="20" width="170" height="110" rx="10"/>
+            <rect x="20" y="250" width="110" height="150" rx="10"/><rect x="150" y="250" width="200" height="70" rx="10"/><rect x="150" y="335" width="200" height="65" rx="10"/><rect x="370" y="250" width="170" height="150" rx="10"/>
+          </g>
+          <g class="mapa__ruas"><path d="M180 140V240M360 140V240M140 250v150"/></g>
+          <path class="mapa__principal" d="M0 190H560"/>
+          <text x="40" y="196" class="mapa__nome">Rua das Palmeiras</text>
+          <g transform="translate(250 112)" class="mapa__pino">
+            <path d="M30 76S0 47 0 27a30 30 0 0 1 60 0c0 20-30 49-30 49z"/><circle cx="30" cy="27" r="11"/>
+          </g>
+        </svg>
+      </div>
+      <div class="contato__info">
+        <h2 id="contato-titulo" class="titulo-secao">Passa aqui</h2>
+        <ul class="contato__lista">
+          <li><svg class="ico-grande" aria-hidden="true"><use href="#i-pino"/></svg><div><span>Endereço</span>Rua das Palmeiras, 000, Centro</div></li>
+          <li><svg class="ico-grande" aria-hidden="true"><use href="#i-whats"/></svg><div><span>WhatsApp</span><a href="#" data-demo="No site real, este link abriria uma conversa no WhatsApp da Ritmo.">(00) 00000-0000</a></div></li>
+          <li><svg class="ico-grande" aria-hidden="true"><use href="#i-insta"/></svg><div><span>Instagram</span><a href="#" data-demo="No site real, este link abriria o perfil da Ritmo no Instagram.">@ritmo.barbearia</a></div></li>
+        </ul>
+        <dl class="horario">
+          <div><dt>Segunda</dt><dd>Fechado</dd></div>
+          <div><dt>Terça a sexta</dt><dd>9h às 20h</dd></div>
+          <div><dt>Sábado</dt><dd>9h às 18h</dd></div>
+          <div><dt>Domingo</dt><dd>Fechado</dd></div>
+        </dl>
+        <div class="contato__acoes">
+          <a href="#agendar" class="btn btn--cobre"><svg class="ico" aria-hidden="true"><use href="#i-calendario"/></svg>Agendar meu horário</a>
+          <a href="#" class="btn btn--linha" data-demo="No site real, este botão abriria a rota até a barbearia no Google Maps ou no Waze.">Abrir no mapa<svg class="ico" aria-hidden="true"><use href="#i-seta"/></svg></a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="rodape">
+  <div class="wrap rodape__linha">
+    <img src="assets/logo-ritmo-recortado.png" alt="Ritmo Barbearia" width="799" height="338" loading="lazy">
+    <p>© 2026 <span translate="no">Ritmo Barbearia</span>. Modelo de demonstração por Lumera Soluções, marca fictícia.</p>
+  </div>
+</footer>
+
+
+<dialog class="aviso" id="aviso" aria-labelledby="aviso-titulo">
+  <h2 id="aviso-titulo">Modelo de demonstração</h2>
+  <p id="aviso-texto"></p>
+  <button type="button" class="btn btn--petroleo" id="aviso-fechar">Entendi</button>
+</dialog>
+
+<script src="script.js"></script>
+</body>
+</html>
